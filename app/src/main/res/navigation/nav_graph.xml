@@ -18,7 +18,6 @@
         android:label="Корзина"
         tools:layout="@layout/fragment_cart" />
 
-    <!-- НОВЫЙ: Пункт «Цена» -->
     <fragment
         android:id="@+id/dest_price"
         android:name="com.example.yourbar.price.ui.fragment.PriceFragment"
@@ -31,8 +30,13 @@
         android:label="Прайс работ"
         tools:layout="@layout/fragment_work_price" />
 
+    <fragment
+        android:id="@+id/dest_profile"
+        android:name="com.example.yourbar.profile.fragment.ProfileFragment"
+        android:label="Профиль"
+        tools:layout="@layout/fragment_profile" />
 
-    <!-- Фрагменты вкладок (Budget, Premium, Perfectum, Exclusive) -->
+    <!-- Фрагменты вкладок -->
     <fragment
         android:id="@+id/dest_budget"
         android:name="com.example.yourbar.budget.presentation.fragment.BudgetFragment"
@@ -53,7 +57,7 @@
         android:name="com.example.yourbar.exclusive.ui.fragment.ExclusiveFragment"
         android:label="Exclusive" />
 
-    <!-- 4 разных калькулятора (пустые пока) -->
+    <!-- Калькуляторы -->
     <fragment
         android:id="@+id/calc_budget_fragment"
         android:name="com.example.yourbar.budget.presentation.calculator.BudgetCalculatorFragment"

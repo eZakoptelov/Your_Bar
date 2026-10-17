@@ -11,6 +11,14 @@ data class CalculationInputParams(
     val blenderShelfWidthMm: Int = 0, //Полка для блендера
     val faucetHoleCount: Int = 0, //Отверстия для смесителя
     val backBoardCount: Int = 0, // Борт
+    val isAdmin: Boolean = false,  // Админ
     val adjustableLegCount: Int = 0, //Опора регулируемая
-    val solidSinkType: SolidSinkType = SolidSinkType.NONE // Цельнотянутая мойка
-)
+    val solidSinkType: SolidSinkType = SolidSinkType.NONE, // Цельнотянутая мойка
+    val isCustomIceBath: Boolean = false,//ванна для льда
+    val customIceBathWidthMm: Int = 0,
+    val customIceBathDepthMm: Int = 0,
+    val customIceBathHeightMm: Int = 90,
+
+
+
+    )

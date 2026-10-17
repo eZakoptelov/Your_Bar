@@ -7,16 +7,7 @@
     android:background="@color/white"
     android:gravity="center">
 
-    <!-- Special For — крупно, с акцентом -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Special For"
-        android:textSize="36sp"
-        android:textStyle="bold"
-        android:textColor="@color/black"
-        android:letterSpacing="0.1"
-        android:layout_marginBottom="32dp" />
+
 
 
     <!-- Software by — аккуратно, без акцента -->
@@ -24,13 +15,14 @@
         android:layout_width="395dp"
         android:layout_height="416dp"
         android:contentDescription="Заставка"
+        android:paddingTop="150dp"
         android:scaleType="fitCenter"
         android:src="@drawable/finist" />
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="70dp"
+        android:layout_marginTop="250dp"
         android:layout_marginBottom="10dp"
         android:text="Software by  github.com/eZakoptelov"
         android:textColor="#666666"

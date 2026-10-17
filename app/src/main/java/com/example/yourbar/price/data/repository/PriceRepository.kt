@@ -1,6 +1,5 @@
-package com.example.yourbar.budget.data.price
+package com.example.yourbar.price.data.repository
 
-import com.example.yourbar.price.data.repository.PriceDao
 import com.example.yourbar.price.data.PriceEntity
 import com.example.yourbar.price.domain.models.BudgetPrices
 import kotlinx.coroutines.flow.Flow

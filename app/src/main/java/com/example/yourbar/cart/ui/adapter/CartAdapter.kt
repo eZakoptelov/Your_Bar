@@ -9,8 +9,9 @@ import com.example.yourbar.cart.domain.CartItem
 import com.example.yourbar.databinding.ItemCartBinding
 
 class CartAdapter(
-    private val isAdmin: Boolean,                    // ← добавили флаг
+    private val isAdmin: Boolean,
     private val onRemove: (String) -> Unit,
+    private val onEdit: (CartItem) -> Unit,
     private val onClick: (CartItem) -> Unit,
     private val getSinkPrice: (CartItem) -> Double
 ) : ListAdapter<CartItem, CartAdapter.ViewHolder>(CartDiffCallback) {
@@ -35,13 +36,12 @@ class CartAdapter(
             binding.tvItemTitle.text = item.displayName
 
             if (isAdmin) {
-                // ── АДМИН: всё как было ──
                 showAdminDetails(item)
             } else {
-                // ── ОБЫЧНЫЙ ПОЛЬЗОВАТЕЛЬ: только размер, сталь, толщина ──
                 showBriefDetails(item)
             }
 
+            binding.btnEditItem.setOnClickListener { onEdit(item) }
             binding.btnRemoveItem.setOnClickListener { onRemove(item.id) }
             itemView.setOnClickListener { onClick(item) }
         }

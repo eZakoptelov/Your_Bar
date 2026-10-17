@@ -2,7 +2,7 @@ package com.example.yourbar.di
 
 import android.content.Context
 import com.example.yourbar.budget.data.calculator.CalculatorRepository
-import com.example.yourbar.budget.data.price.PriceRepository
+import com.example.yourbar.price.data.repository.PriceRepository
 import com.example.yourbar.budget.domain.calculator.usecase.CalculateBudgetUseCase
 import com.example.yourbar.budget.domain.calculator.usecase.CalculatePipeMetersUseCase
 import com.example.yourbar.budget.domain.calculator.usecase.GetStationDetailsUseCase

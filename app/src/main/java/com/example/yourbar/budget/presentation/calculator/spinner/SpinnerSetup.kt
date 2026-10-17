@@ -1,5 +1,6 @@
-package com.example.yourbar.budget.presentation.calculator.util
+package com.example.yourbar.budget.presentation.calculator.spinner
 
+import android.R
 import android.content.Context
 import android.view.View
 import android.widget.AdapterView
@@ -16,10 +17,10 @@ object SpinnerSetup {
     ) {
         spinner.adapter = ArrayAdapter(
             context,
-            android.R.layout.simple_spinner_item,
+            R.layout.simple_spinner_item,
             options
         ).also {
-            it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            it.setDropDownViewResource(R.layout.simple_spinner_dropdown_item)
         }
         spinner.setSelection(0)
         spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {

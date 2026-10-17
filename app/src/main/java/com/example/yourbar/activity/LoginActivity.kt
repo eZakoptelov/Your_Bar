@@ -2,93 +2,100 @@ package com.example.yourbar.activity
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.View
-import android.widget.Button
-import android.widget.EditText
-import android.widget.LinearLayout
-import android.widget.Toast
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
 import com.example.yourbar.R
+import com.example.yourbar.profile.ProfileManager
+import kotlin.random.Random
 
 class LoginActivity : AppCompatActivity() {
 
     companion object {
-        const val ADMIN_PASSWORD = "1234"
         const val EXTRA_IS_ADMIN = "is_admin"
+        const val EXTRA_PROFILE_NAME = "profile_name"
     }
 
-    private lateinit var btnUser: Button
-    private lateinit var btnAdmin: Button
-    private lateinit var adminPanel: LinearLayout
-    private lateinit var etPassword: EditText
-    private lateinit var btnConfirmAdmin: Button
-    private lateinit var btnCancelAdmin: Button
-    private lateinit var spacerTop: View
-    private lateinit var spacerBottom: View
+    private lateinit var ivBackground: ImageView
+    private lateinit var tvWelcome: TextView
+
+    private val bgImages = intArrayOf(
+        R.drawable.bg_login, R.drawable.bg_login1,
+        R.drawable.bg_login2, R.drawable.bg_login3,
+        R.drawable.bg_login4, R.drawable.bg_login5,
+        R.drawable.bg_login6, R.drawable.bg_login7,
+        R.drawable.bg_login8, R.drawable.bg_login9,
+        R.drawable.bg_login10, R.drawable.bg_login11,
+        R.drawable.bg_login12, R.drawable.bg_login13,
+        R.drawable.bg_login15, R.drawable.bg_login16,
+        R.drawable.bg_login14
+    )
+
+    private val bgQueue = mutableListOf<Int>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Прозрачные системные панели
+        window.navigationBarColor = android.graphics.Color.TRANSPARENT
+        window.statusBarColor = android.graphics.Color.TRANSPARENT
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+
+        // Android 10+: убираем принудительный контраст навигационной панели
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+            window.isNavigationBarContrastEnforced = false
+        }
+
         setContentView(R.layout.activity_login)
 
-        btnUser = findViewById(R.id.btnUserLogin)
-        btnAdmin = findViewById(R.id.btnAdminLogin)
-        adminPanel = findViewById(R.id.adminPanel)
-        etPassword = findViewById(R.id.etAdminPassword)
-        btnConfirmAdmin = findViewById(R.id.btnConfirmAdmin)
-        btnCancelAdmin = findViewById(R.id.btnCancelAdmin)
-        spacerTop = findViewById(R.id.spacerTop)
-        spacerBottom = findViewById(R.id.spacerBottom)
+        ivBackground = findViewById(R.id.ivBackground)
+        tvWelcome = findViewById(R.id.tvWelcome)
 
-        // Обычный вход
-        btnUser.setOnClickListener {
-            startMainActivity(false)
+        pickRandomBackground()
+
+        // Проверяем профиль
+        val profileName = ProfileManager.getProfileName(this)
+
+        val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+        val greeting = when (hour) {
+            in 6..11 -> "Доброе утро"
+            in 12..17 -> "Доброго дня"
+            in 18..24 -> "Доброго вечера"
+            else -> "Доброй ночи"
         }
 
-        // Нажатие на "Вход администратора" — панель пароля по центру
-        btnAdmin.setOnClickListener {
-            adminPanel.visibility = View.VISIBLE
-            btnAdmin.visibility = View.GONE
-            btnUser.visibility = View.GONE
-            spacerTop.visibility = View.GONE
-            spacerBottom.visibility = View.VISIBLE
+        if (profileName != null) {
+            ProfileManager.updateLastLogin(this)
+            tvWelcome.text = "$greeting,\n$profileName"
+        } else {
+            tvWelcome.text = greeting
         }
+        tvWelcome.visibility = android.view.View.VISIBLE
 
-        // Отмена — возвращаемся к исходному экрану
-        btnCancelAdmin.setOnClickListener {
-            resetLoginUI()
-        }
-
-        // Подтверждение пароля
-        btnConfirmAdmin.setOnClickListener {
-            val entered = etPassword.text.toString()
-            if (entered == ADMIN_PASSWORD) {
-                startMainActivity(true)
-            } else {
-                Toast.makeText(this, "Неверный пароль", Toast.LENGTH_SHORT).show()
-                etPassword.text.clear()
-            }
-        }
+        // Авто-вход через 2 секунды
+        ivBackground.postDelayed({
+            startMainActivity(false, profileName)
+        }, 2500)
     }
 
-    override fun onResume() {
-        super.onResume()
-        resetLoginUI()
+    private fun pickRandomBackground() {
+        if (bgQueue.isEmpty()) {
+            // Заполняем очередь всеми картинками и перемешиваем
+            bgQueue.addAll(bgImages.toList())
+            bgQueue.shuffle()
+        }
+        val nextBg = bgQueue.removeAt(0)
+        ivBackground.setImageResource(nextBg)
     }
 
-    private fun resetLoginUI() {
-        adminPanel.visibility = View.GONE
-        btnAdmin.visibility = View.VISIBLE
-        btnUser.visibility = View.VISIBLE
-        spacerTop.visibility = View.VISIBLE
-        spacerBottom.visibility = View.GONE
-        etPassword.text.clear()
-    }
-
-    private fun startMainActivity(isAdmin: Boolean) {
+    private fun startMainActivity(isAdmin: Boolean, profileName: String?) {
         val intent = Intent(this, MainActivity::class.java)
         intent.putExtra(EXTRA_IS_ADMIN, isAdmin)
+        if (profileName != null) intent.putExtra(EXTRA_PROFILE_NAME, profileName)
         startActivity(intent)
         @Suppress("DEPRECATION")
         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+        finish()
     }
 }

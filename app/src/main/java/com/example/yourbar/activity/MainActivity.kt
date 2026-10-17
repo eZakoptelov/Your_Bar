@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -29,15 +28,30 @@ class MainActivity : AppCompatActivity() {
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+            val systemBars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars()
+            )
+            val ime = insets.getInsets(
+                WindowInsetsCompat.Type.ime()
+            )
+            val isKeyboardVisible = insets.isVisible(
+                WindowInsetsCompat.Type.ime()
+            )
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, windowInsets ->
-            val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.updatePadding(left = insets.left, right = insets.right, top = insets.top)
-            if (view is CoordinatorLayout) {
-                view.updatePadding(bottom = 0)
-                view.fitsSystemWindows = false
-            }
-            WindowInsetsCompat.CONSUMED
+            view.updatePadding(
+                left = systemBars.left,
+                top = systemBars.top,
+                right = systemBars.right,
+                bottom = if (isKeyboardVisible) {
+                    (ime.bottom - (125 * view.resources.displayMetrics.density).toInt())
+                        .coerceAtLeast(0)
+                } else {
+                    0
+                }
+            )
+
+            insets
         }
 
         val navHostFragment = supportFragmentManager

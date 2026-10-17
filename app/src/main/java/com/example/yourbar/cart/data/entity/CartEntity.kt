@@ -29,5 +29,9 @@ data class CartEntity(
     val adjustableLegPricePerUnit: Double,
     val pocketHeightMm: Int,
     val solidSinkType: String?,
-    val solidSinkPrice: Double
+    val solidSinkPrice: Double,
+    val isCustomIceBath: Boolean = false,
+    val customIceBathWidthMm: Int = 0,
+    val customIceBathDepthMm: Int = 0,
+    val customIceBathHeightMm: Int = 0
 )

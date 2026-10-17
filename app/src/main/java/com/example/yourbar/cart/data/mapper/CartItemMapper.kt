@@ -27,7 +27,11 @@ fun CartEntity.toDomain(): CartItem = CartItem(
     adjustableLegPricePerUnit = adjustableLegPricePerUnit,
     pocketHeightMm = pocketHeightMm,
     solidSinkType = solidSinkType,
-    solidSinkPrice = solidSinkPrice
+    solidSinkPrice = solidSinkPrice,
+    isCustomIceBath = isCustomIceBath,
+    customIceBathWidthMm = customIceBathWidthMm,
+    customIceBathDepthMm = customIceBathDepthMm,
+    customIceBathHeightMm = customIceBathHeightMm
 )
 
 fun CartItem.toEntity(): CartEntity = CartEntity(
@@ -54,5 +58,10 @@ fun CartItem.toEntity(): CartEntity = CartEntity(
     adjustableLegPricePerUnit = adjustableLegPricePerUnit,
     pocketHeightMm = pocketHeightMm,
     solidSinkType = solidSinkType,
-    solidSinkPrice = solidSinkPrice
+    solidSinkPrice = solidSinkPrice,
+    isCustomIceBath = isCustomIceBath,
+    customIceBathWidthMm = customIceBathWidthMm,
+    customIceBathDepthMm = customIceBathDepthMm,
+    customIceBathHeightMm = customIceBathHeightMm
 )
+

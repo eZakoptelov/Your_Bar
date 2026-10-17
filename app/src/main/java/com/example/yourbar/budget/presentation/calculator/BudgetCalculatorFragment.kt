@@ -9,6 +9,7 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import com.example.yourbar.R
 import com.example.yourbar.budget.domain.calculator.models.CalculationResult
 import com.example.yourbar.budget.domain.calculator.models.SolidSinkType
@@ -19,16 +20,20 @@ import com.example.yourbar.budget.presentation.calculator.dialog.PocketBottomShe
 import com.example.yourbar.budget.presentation.calculator.dialog.SinkBottomSheet
 import com.example.yourbar.budget.presentation.calculator.helper.AddToCartHelper
 import com.example.yourbar.budget.presentation.calculator.model.StationConfig
-import com.example.yourbar.budget.presentation.calculator.util.ButtonStateHelper
-import com.example.yourbar.budget.presentation.calculator.util.SpinnerSetup
+import com.example.yourbar.budget.presentation.calculator.helper.ButtonStateHelper
+import com.example.yourbar.budget.presentation.calculator.spinner.SpinnerSetup
 import com.example.yourbar.budget.presentation.viewmodel.BudgetCalculatorViewModel
 import com.example.yourbar.budget.presentation.viewmodel.BudgetUiState
+import com.example.yourbar.cart.domain.CartItem
+import com.example.yourbar.cart.domain.repository.CartRepository
 import com.example.yourbar.databinding.FragmentBudgetCalculatorBinding
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import java.text.DecimalFormat
 
 class BudgetCalculatorFragment : Fragment() {
+    private var editingItemId: String? = null
+    private var editingItemName: String? = null
 
     private var _binding: FragmentBudgetCalculatorBinding? = null
     private val binding get() = _binding!!
@@ -36,12 +41,16 @@ class BudgetCalculatorFragment : Fragment() {
     private var lastResult: CalculationResult? = null
     private var lastPipeMeters: Double = 0.0
     private val config = StationConfig()
+    private val isAdmin: Boolean by lazy {
+        requireActivity().intent?.getBooleanExtra("is_admin", false) ?: false
+    }
 
     private lateinit var sharedPreferences: android.content.SharedPreferences
 
     private val calculateUseCase: CalculateParamsUseCase by inject()
     private val addToCartHelper: AddToCartHelper by inject()
     private val viewModel: BudgetCalculatorViewModel by inject()
+    private val cartRepository: CartRepository by inject()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -62,6 +71,12 @@ class BudgetCalculatorFragment : Fragment() {
         setupButtons()
         observeViewModel()
         updateButtonStates()
+        // ← добавлено: предзаполнение из корзины
+        arguments?.getParcelable<CartItem>("edit_cart_item")?.let { item ->
+            editingItemId = item.id
+            editingItemName = item.name
+            prefillFromCartItem(item)
+        }
     }
 
     // ── Спиннеры ──────────────────────────────────────────
@@ -76,12 +91,6 @@ class BudgetCalculatorFragment : Fragment() {
         SpinnerSetup.setup(
             binding.spBackBoard,
             listOf("0 шт", "1 шт", "2 шт", "3 шт"),
-            requireContext()
-        ) { if (areFieldsFilled()) calculate() }
-
-        SpinnerSetup.setup(
-            binding.spAdjustableLeg,
-            listOf("0 шт", "2 шт", "4 шт", "6 шт", "8 шт"),
             requireContext()
         ) { if (areFieldsFilled()) calculate() }
     }
@@ -139,6 +148,41 @@ class BudgetCalculatorFragment : Fragment() {
                 }
             }.show(requireContext())
         }
+
+        binding.btnCustomIceBath.setOnClickListener {
+            val width = binding.etWidth.text.toString().trim().toIntOrNull() ?: 0
+            val depth = binding.etDepth.text.toString().trim().toIntOrNull() ?: 0
+            if (width <= 0 || depth <= 0) {
+                Toast.makeText(requireContext(), "Сначала введите габариты станции", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            IceBathBottomSheet(
+                currentWidth = width,
+                currentDepth = depth,
+                currentHeight = binding.etHeight.text.toString().trim().toIntOrNull() ?: 0,
+                solidSinkType = config.solidSinkType,
+                isAdmin = isAdmin,
+                onApply = { w, d, h ->
+                    config.isCustomIceBath = true
+                    config.customIceBathWidthMm = w
+                    config.customIceBathDepthMm = d
+                    config.customIceBathHeightMm = h
+                    binding.btnCustomIceBath.text = "Ванна для льда: ${w}×${d}×${h} мм"
+                    setIceBathButtonActive(true)          // ← добавлено
+                    calculate()
+                },
+                onReset = {
+                    config.isCustomIceBath = false
+                    config.customIceBathWidthMm = 0
+                    config.customIceBathDepthMm = 0
+                    config.customIceBathHeightMm = 0
+                    binding.btnCustomIceBath.text = "Ванна для льда: по умолчанию"
+                    setIceBathButtonActive(false)          // ← добавлено
+                    calculate()
+                }
+            ).show(parentFragmentManager, "iceBath")
+        }
     }
 
     // ── Состояния кнопок ──────────────────────────────────
@@ -147,7 +191,9 @@ class BudgetCalculatorFragment : Fragment() {
         updatePocketButton()
         updateSinkButton()
         updateShelfButton()
+        setIceBathButtonActive(config.isCustomIceBath)
     }
+
 
     private fun updatePocketButton() {
         val btn = binding.btnAddAdditionalPocket
@@ -193,6 +239,22 @@ class BudgetCalculatorFragment : Fragment() {
             )
         }
     }
+    private fun setIceBathButtonActive(isActive: Boolean) {
+        if (isActive) {
+            ButtonStateHelper.setAdded(
+                binding.btnCustomIceBath,
+                binding.btnCustomIceBath.text.toString(),
+                requireContext()
+            )
+        } else {
+            ButtonStateHelper.setDefault(
+                binding.btnCustomIceBath,
+                binding.btnCustomIceBath.text.toString(),
+                requireContext()
+            )
+        }
+    }
+
 
     // ── ViewModel ────────────────────────────────────────
 
@@ -218,8 +280,6 @@ class BudgetCalculatorFragment : Fragment() {
 
     private fun getFaucetHoleCount(): Int = binding.spFaucetHoles.selectedItemPosition
     private fun getBackBoardCount(): Int = binding.spBackBoard.selectedItemPosition
-    private fun getAdjustableLegCount(): Int =
-        binding.spAdjustableLeg.selectedItemPosition * 2
 
     private fun calculate() {
         val width = binding.etWidth.text.toString().trim().toIntOrNull()
@@ -249,8 +309,13 @@ class BudgetCalculatorFragment : Fragment() {
                 blenderShelfWidthMm = config.blenderShelfWidthMm,
                 faucetHoleCount = getFaucetHoleCount(),
                 backBoardCount = getBackBoardCount(),
-                adjustableLegCount = getAdjustableLegCount(),
-                solidSinkType = config.solidSinkType
+                adjustableLegCount = 4,
+                solidSinkType = config.solidSinkType,
+                isAdmin = isAdmin,
+                isCustomIceBath = config.isCustomIceBath,
+                customIceBathWidthMm = config.customIceBathWidthMm,
+                customIceBathDepthMm = config.customIceBathDepthMm,
+                customIceBathHeightMm = config.customIceBathHeightMm
             )
             lastResult = result
             renderResults(result, width, depth)
@@ -262,11 +327,12 @@ class BudgetCalculatorFragment : Fragment() {
         }
     }
 
+
     private fun renderResults(result: CalculationResult, width: Int, depth: Int) {
         val formatted = CalculationFormatter.format(result, config.pocketCount)
         val faucetHoleCount = getFaucetHoleCount()
         val backBoardCount = getBackBoardCount()
-        val adjustableLegCount = getAdjustableLegCount()
+        val adjustableLegCount = 4
 
         binding.tvResult.text = formatted.totalWeight
         binding.tvWeightAisi304.text = formatted.aisi304
@@ -305,11 +371,9 @@ class BudgetCalculatorFragment : Fragment() {
             binding.tvBackBoardResult.text = "Задний борт: $backBoardCount шт"
         }
 
-        binding.tvAdjustableLegResult.visibility =
-            if (adjustableLegCount > 0) View.VISIBLE else View.GONE
-        if (adjustableLegCount > 0) {
-            binding.tvAdjustableLegResult.text = "Регулируемая опора: $adjustableLegCount шт"
-        }
+        binding.tvAdjustableLegResult.text = "Регулируемая опора: 4 шт"
+        binding.tvAdjustableLegResult.visibility = View.VISIBLE
+
 
         binding.tvBlenderShelfWeight.visibility =
             if (config.blenderShelfWidthMm > 0) View.VISIBLE else View.GONE
@@ -324,6 +388,20 @@ class BudgetCalculatorFragment : Fragment() {
 
     // ── Корзина ──────────────────────────────────────────
 
+    private fun navigateToCart() {
+        // Удаляем калькулятор из стека
+        findNavController().popBackStack(R.id.calc_budget_fragment, true)
+
+        // Переключаемся на корзину
+        val bottomNav =
+            requireActivity()
+                .findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(
+                    R.id.bottom_nav
+                )
+        bottomNav.selectedItemId = R.id.dest_cart
+    }
+
+
     private fun addToCart() {
         val width = binding.etWidth.text.toString().trim().toIntOrNull()
         val depth = binding.etDepth.text.toString().trim().toIntOrNull()
@@ -334,6 +412,56 @@ class BudgetCalculatorFragment : Fragment() {
         val thickness = getSelectedThickness() ?: return
         val result = lastResult ?: run {
             showError("Сначала выполните расчёт")
+            return
+        }
+
+        if (editingItemId != null) {
+            val name = editingItemName ?: "Станция ${width}×${depth}×${height} мм"
+            viewLifecycleOwner.lifecycleScope.launch {
+                val updatedItem = CartItem(
+                    id = editingItemId!!,
+                    name = name,
+                    widthMm = width,
+                    depthMm = depth,
+                    heightMm = height,
+                    steelType = steelType.name,
+                    thicknessMm = thickness,
+                    pocketsCount = config.pocketCount,
+                    totalWeightKg = result.totalWeightKg,
+                    weightAisi304Kg = result.weightAisi304Kg,
+                    weightAisi430Kg = result.weightAisi430Kg,
+                    pipeMeters = lastPipeMeters,
+                    isBlenderShelfAdded = config.isShelfAdded,
+                    blenderShelfWidthMm = config.blenderShelfWidthMm,
+                    insulationAreaSqM = result.insulationAreaSqM,
+                    faucetHoleCount = getFaucetHoleCount(),
+                    faucetHolePricePerUnit = 0.0,
+                    backBoardCount = getBackBoardCount(),
+                    backBoardPricePerUnit = 0.0,
+                    adjustableLegCount = 4,
+                    adjustableLegPricePerUnit = 0.0,
+                    pocketHeightMm = config.pocketHeightMm,
+                    solidSinkType = config.solidSinkType.name,
+                    solidSinkPrice = 0.0,
+                    isCustomIceBath = config.isCustomIceBath,
+                    customIceBathWidthMm = config.customIceBathWidthMm,
+                    customIceBathDepthMm = config.customIceBathDepthMm,
+                    customIceBathHeightMm = config.customIceBathHeightMm,
+
+                    )
+                cartRepository.update(updatedItem)
+
+                editingItemId = null
+                editingItemName = null
+
+                Toast.makeText(
+                    requireContext(),
+                    "«$name» обновлено",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                navigateToCart()
+            }
             return
         }
 
@@ -350,21 +478,18 @@ class BudgetCalculatorFragment : Fragment() {
                     calculationResult = result,
                     pipeMeters = lastPipeMeters
                 )
+
                 Toast.makeText(
                     requireContext(),
                     "«$enteredName» добавлено в корзину",
                     Toast.LENGTH_SHORT
                 ).show()
 
-                val bottomNav =
-                    requireActivity()
-                        .findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(
-                            R.id.bottom_nav
-                        )
-                bottomNav.selectedItemId = R.id.dest_cart
+                navigateToCart()
             }
         }
     }
+
 
     // ── Диалог названия ──────────────────────────────────
 
@@ -379,13 +504,15 @@ class BudgetCalculatorFragment : Fragment() {
                     android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
             setSingleLine(true)
             setPadding(48, 32, 48, 16)
+            // ← добавлено: предзаполнить имя
+            editingItemName?.let { setText(it) }
         }
 
         androidx.appcompat.app.AlertDialog.Builder(requireContext())
-            .setTitle("Название станции")
+            .setTitle(if (editingItemId != null) "Изменить название" else "Название станции")
             .setMessage("Введите название для сохранения в корзину")
             .setView(editText)
-            .setPositiveButton("Добавить") { dialog, _ ->
+            .setPositiveButton(if (editingItemId != null) "Сохранить" else "Добавить") { dialog, _ ->
                 var name = editText.text.toString().trim()
                 if (name.isNotEmpty()) name = name.replaceFirstChar { it.uppercase() }
                 if (name.isEmpty()) onConfirm("Станция ${width}×${depth}×${height} мм")
@@ -431,7 +558,7 @@ class BudgetCalculatorFragment : Fragment() {
             binding.tvCountertopWeight, binding.tvPocketWeightAddition, binding.tvSinkWeight,
             binding.tvInsertWeight, binding.tvPartitionsWeight,
             binding.tvFaucetHolesResult, binding.tvBackBoardResult,
-            binding.tvBlenderShelfWeight, binding.tvAdjustableLegResult,
+            binding.tvBlenderShelfWeight,
             binding.tvSolidSinkResult,
             binding.tvPipeResult, binding.btnAddToCart
         ).forEach { it.visibility = View.GONE }
@@ -442,6 +569,7 @@ class BudgetCalculatorFragment : Fragment() {
             binding.tvResult, binding.tvWeightAisi304, binding.tvWeightAisi430,
             binding.tvCountertopWeight, binding.tvSinkWeight,
             binding.tvInsertWeight, binding.tvPartitionsWeight,
+            binding.tvAdjustableLegResult,
             binding.tvPipeResult, binding.btnAddToCart
         ).forEach { it.visibility = View.VISIBLE }
     }
@@ -454,4 +582,68 @@ class BudgetCalculatorFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
+
+    private fun prefillFromCartItem(item: CartItem) {
+        // Размеры
+        binding.etWidth.setText(item.widthMm.toString())
+        binding.etDepth.setText(item.depthMm.toString())
+        binding.etHeight.setText(item.heightMm.toString())
+
+        // Сталь
+        when (item.steelType) {
+            "AISI_304" -> binding.rbAisi304.isChecked = true
+            "AISI_430" -> binding.rbAisi430.isChecked = true
+        }
+
+        // Толщина
+        when (item.thicknessMm) {
+            1.0 -> binding.rgThickness.check(R.id.rb1mm)
+            1.5 -> binding.rgThickness.check(R.id.rb1_5mm)
+            2.0 -> binding.rgThickness.check(R.id.rb2mm)
+        }
+
+        // Спиннеры
+        binding.spFaucetHoles.setSelection(item.faucetHoleCount)
+        binding.spBackBoard.setSelection(item.backBoardCount)
+
+        // Конфигурация
+        config.pocketCount = item.pocketsCount
+        config.pocketHeightChoice = if (item.pocketHeightMm == 260) 0 else 1
+        // isShelfAdded не задаём — он вычисляется из blenderShelfWidthMm
+        config.blenderShelfWidthMm = item.blenderShelfWidthMm
+
+        config.solidSinkType = when (item.solidSinkType) {
+            "SINK_400x400" -> SolidSinkType.SINK_400x400
+            "SINK_400x500" -> SolidSinkType.SINK_400x500
+            "SINK_500x500" -> SolidSinkType.SINK_500x500
+            "SINK_500x400" -> SolidSinkType.SINK_500x400
+            else -> SolidSinkType.NONE
+        }
+
+        config.isCustomIceBath = item.isCustomIceBath
+        config.customIceBathWidthMm = item.customIceBathWidthMm
+        config.customIceBathDepthMm = item.customIceBathDepthMm
+        config.customIceBathHeightMm = item.customIceBathHeightMm
+        if (item.isCustomIceBath) {
+            // Показать размеры без +30, если админ
+            val displayW = if (isAdmin) item.customIceBathWidthMm - 30 else item.customIceBathWidthMm
+            val displayD = if (isAdmin) item.customIceBathDepthMm - 30 else item.customIceBathDepthMm
+            binding.btnCustomIceBath.text = "Ванна для льда: ${displayW}×${displayD}×${item.customIceBathHeightMm} мм"
+            setIceBathButtonActive(true)
+        } else {
+            binding.btnCustomIceBath.text = "Ванна для льда: по умолчанию"
+            setIceBathButtonActive(true)
+        }
+        // Обновить кнопки и запустить расчёт
+        updateButtonStates()
+        setIceBathButtonActive(false)
+        // Меняем текст кнопки
+        binding.btnAddToCart.text = "Сохранить изменения"
+
+        if (areFieldsFilled()) {
+            calculate()
+        }
+    }
 }
+
+

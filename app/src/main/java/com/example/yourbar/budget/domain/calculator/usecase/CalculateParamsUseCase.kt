@@ -21,7 +21,12 @@ class CalculateParamsUseCase(
         faucetHoleCount: Int = 0,
         backBoardCount: Int = 0,
         adjustableLegCount: Int = 0,
-        solidSinkType: SolidSinkType = SolidSinkType.NONE
+        solidSinkType: SolidSinkType = SolidSinkType.NONE,
+        isAdmin: Boolean = false,
+        isCustomIceBath: Boolean = false,
+        customIceBathWidthMm: Int = 0,
+        customIceBathDepthMm: Int = 0,
+        customIceBathHeightMm: Int = 0
     ): CalculationResult {
         val params = CalculationInputParams(
             widthMm = widthMm,
@@ -35,7 +40,12 @@ class CalculateParamsUseCase(
             faucetHoleCount = faucetHoleCount,
             backBoardCount = backBoardCount,
             adjustableLegCount = adjustableLegCount,
-            solidSinkType = solidSinkType
+            solidSinkType = solidSinkType,
+            isAdmin = isAdmin,
+            isCustomIceBath = isCustomIceBath,
+            customIceBathWidthMm = customIceBathWidthMm,
+            customIceBathDepthMm = customIceBathDepthMm,
+            customIceBathHeightMm = customIceBathHeightMm
         )
         return repository.calculate(params)
     }

@@ -34,7 +34,8 @@ class WorkPriceRepository(private val dao: WorkPriceDao) {
             "Изготовление перфорированной вставки" to "шт",
             "Изготовление борта" to "шт",
             "Изготовление съёмных перегородок" to "шт",
-            "Проклейка основания столешницы(фанера)" to "шт"
+            "Проклейка основания столешницы(фанера)" to "шт",
+            "Зачистные работы" to "шт"
         )
         locksmith.forEach { (title, unit) ->
             dao.insert("locksmith", title, unit, 0)

@@ -25,12 +25,17 @@ data class CartItem(
     val faucetHolePricePerUnit: Double = 0.0,
     val backBoardCount: Int = 0,
     val backBoardPricePerUnit: Double = 0.0,
-    val adjustableLegCount: Int = 0,                 // ← новая опора
+    val adjustableLegCount: Int = 4,                 // ← новая опора
     val adjustableLegPricePerUnit: Double = 0.0,  // ← цена за штуку
     val pocketHeightMm: Int = 260,
     val solidSinkType: String? = "NONE",
-    val solidSinkPrice: Double = 0.0
-) : Parcelable {
+    val solidSinkPrice: Double = 0.0,
+    val isCustomIceBath: Boolean = false,
+    val customIceBathWidthMm: Int = 0,
+    val customIceBathDepthMm: Int = 0,
+    val customIceBathHeightMm: Int = 0,
+
+    ) : Parcelable {
     val displayName: String
         get() = if (name.isNotBlank()) name else "Станция ${widthMm}×${depthMm}×${heightMm} мм"
 

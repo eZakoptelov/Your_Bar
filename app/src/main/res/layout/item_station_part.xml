@@ -8,7 +8,7 @@
     android:layout_marginVertical="6dp"
     app:cardCornerRadius="12dp"
     app:cardElevation="2dp"
-    android:background="@color/white">
+    app:cardBackgroundColor="?attr/colorSurface">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -22,21 +22,23 @@
             android:layout_height="wrap_content"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:textColor="@color/black" />
+            android:textColor="?android:attr/textColorPrimary" />
 
         <TextView
             android:id="@+id/tvPartDimensions"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:textSize="16sp" />
+            android:textSize="16sp"
+            android:textColor="?android:attr/textColorSecondary" />
 
         <TextView
             android:id="@+id/tvPartMaterial"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:textSize="16sp" />
+            android:textSize="16sp"
+            android:textColor="?android:attr/textColorSecondary" />
 
         <TextView
             android:id="@+id/tvPartQuantity"
@@ -44,6 +46,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:textSize="16sp"
+            android:textColor="?android:attr/textColorSecondary"
             android:visibility="gone" />
 
         <TextView
@@ -52,7 +55,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:textSize="16sp"
-            android:textStyle="italic" />
+            android:textStyle="italic"
+            android:textColor="?android:attr/textColorSecondary" />
 
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

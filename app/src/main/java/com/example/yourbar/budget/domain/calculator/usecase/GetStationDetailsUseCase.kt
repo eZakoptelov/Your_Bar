@@ -23,7 +23,11 @@ class GetStationDetailsUseCase(
         backBoardCount: Int = 0,
         adjustableLegCount: Int = 0,
         solidSinkType: SolidSinkType = SolidSinkType.NONE,
-        isAdmin: Boolean = true
+        isAdmin: Boolean = true,
+        isCustomIceBath: Boolean = false,
+        customIceBathWidthMm: Int = 0,
+        customIceBathDepthMm: Int = 0,
+        customIceBathHeightMm: Int = 0
     ): List<StationPart> {
         val params = CalculationInputParams(
             widthMm = widthMm,
@@ -37,7 +41,12 @@ class GetStationDetailsUseCase(
             faucetHoleCount = faucetHoleCount,
             backBoardCount = backBoardCount,
             adjustableLegCount = adjustableLegCount,
-            solidSinkType = solidSinkType
+            solidSinkType = solidSinkType,
+            isAdmin = isAdmin,
+            isCustomIceBath = isCustomIceBath,
+            customIceBathWidthMm = customIceBathWidthMm,
+            customIceBathDepthMm = customIceBathDepthMm,
+            customIceBathHeightMm = customIceBathHeightMm
         )
         val result = repository.calculate(params)
         return StationPartsBuilder.build(params, result, isAdmin)

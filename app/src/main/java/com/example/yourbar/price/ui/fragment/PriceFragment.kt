@@ -6,9 +6,11 @@ import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import com.example.yourbar.budget.data.price.PriceRepository
+import com.example.yourbar.price.data.repository.PriceRepository
 import com.example.yourbar.databinding.FragmentPriceBinding
 import com.example.yourbar.price.domain.models.BudgetPrices
 import kotlinx.coroutines.Dispatchers
@@ -52,6 +54,13 @@ class PriceFragment : Fragment() {
             binding.etPriceSink500x500,
             binding.etPriceSink500x400
         )
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+            val imeHeight = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+            v.setPadding(0, 0, 0, imeHeight)
+            insets
+        }
+        ViewCompat.requestApplyInsets(binding.scrollView)
     }
 
     private fun setupAutoSave(vararg fields: android.widget.EditText) {

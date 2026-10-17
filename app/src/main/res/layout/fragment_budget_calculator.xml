@@ -156,7 +156,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Введите чистый размер в мм"
-                android:inputType="number" />
+                android:inputType="number"
+                android:textColor="@color/black"/>
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Глубина -->
@@ -190,7 +191,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Введите чистый размер в мм"
-                android:inputType="number" />
+                android:inputType="number"
+                android:textColor="@color/black"/>
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Высота -->
@@ -224,7 +226,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Введите высоту в мм"
-                android:inputType="number" />
+                android:inputType="number"
+                android:textColor="@color/black"/>
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Кнопка: добавить полку для блендера -->
@@ -277,6 +280,21 @@
             app:layout_constraintTop_toBottomOf="@id/btnAddAdditionalPocket"
             app:rippleColor="?attr/colorControlHighlight" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCustomIceBath"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="34dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="34dp"
+            android:text="Ванна для льда: по умолчанию"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            app:cornerRadius="50dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnAddSolidSink"
+            app:rippleColor="?attr/colorControlHighlight" />
 
         <!-- ── Отверстия для смесителя ── -->
         <TextView
@@ -290,7 +308,7 @@
             android:textSize="18sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnAddSolidSink" />
+            app:layout_constraintTop_toBottomOf="@id/btnCustomIceBath" />
 
         <Spinner
             android:id="@+id/spFaucetHoles"
@@ -298,8 +316,9 @@
             android:layout_height="30dp"
             android:layout_marginTop="12dp"
             android:layout_marginEnd="16dp"
+            android:popupBackground="?attr/colorSurface"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnAddSolidSink" />
+            app:layout_constraintTop_toBottomOf="@id/btnCustomIceBath" />
 
         <!-- Задний борт (label) -->
         <TextView
@@ -322,32 +341,9 @@
             android:layout_height="30dp"
             android:layout_marginTop="12dp"
             android:layout_marginEnd="16dp"
+            android:popupBackground="?attr/colorSurface"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/spFaucetHoles" />
-
-        <!-- Регулируемая опора (label) -->
-        <TextView
-            android:id="@+id/tvAdjustableLegLabel"
-            android:layout_width="wrap_content"
-            android:layout_height="30dp"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="16dp"
-            android:text="Регулируемая опора:"
-            android:textColor="@color/black"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvBackBoardLabel" />
-
-        <!-- Регулируемая опора (spinner) -->
-        <Spinner
-            android:id="@+id/spAdjustableLeg"
-            android:layout_width="wrap_content"
-            android:layout_height="30dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginEnd="16dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/spBackBoard" />
 
         <!-- Кнопка: рассчитать -->
         <com.google.android.material.button.MaterialButton
@@ -367,7 +363,7 @@
             app:backgroundTint="@null"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvAdjustableLegLabel"
+            app:layout_constraintTop_toBottomOf="@id/tvBackBoardLabel"
             app:rippleColor="?attr/colorControlHighlight" />
 
         <!-- Результат: общий вес -->

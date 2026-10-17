@@ -75,7 +75,6 @@ class StationDetailsFragment : Fragment() {
             "AISI 304", "AISI_304" -> SteelType.AISI_304
             else -> SteelType.AISI_430
         }
-
         val parts = getDetailsUseCase.execute(
             widthMm = item.widthMm,
             depthMm = item.depthMm,
@@ -89,7 +88,11 @@ class StationDetailsFragment : Fragment() {
             backBoardCount = item.backBoardCount,
             adjustableLegCount = item.adjustableLegCount,
             solidSinkType = SolidSinkType.valueOf(item.solidSinkType ?: "NONE"),
-            isAdmin = isAdmin
+            isAdmin = isAdmin,
+            isCustomIceBath = item.isCustomIceBath,
+            customIceBathWidthMm = item.customIceBathWidthMm,
+            customIceBathDepthMm = item.customIceBathDepthMm,
+            customIceBathHeightMm = item.customIceBathHeightMm
         )
 
         adapter.submitList(parts)

@@ -1,14 +1,14 @@
 package com.example.yourbar.cart.domain.usecase
 
-import com.example.yourbar.cart.data.repository.CartRepository
 import com.example.yourbar.budget.domain.calculator.models.CalculationResult
 import com.example.yourbar.budget.domain.calculator.models.SolidSinkType
 import com.example.yourbar.cart.domain.CartItem
+import com.example.yourbar.cart.domain.repository.CartRepository
 
 class AddToCartUseCase(
     private val cartRepository: CartRepository
 ) {
-   suspend fun execute(
+    suspend fun execute(
         name: String,
         widthMm: Int,
         depthMm: Int,
@@ -27,7 +27,11 @@ class AddToCartUseCase(
         sink400x400Price: Double = 0.0,
         sink400x500Price: Double = 0.0,
         sink500x500Price: Double = 0.0,
-        sink500x400Price: Double = 0.0
+        sink500x400Price: Double = 0.0,
+        isCustomIceBath: Boolean = false,
+        customIceBathWidthMm: Int = 0,
+        customIceBathDepthMm: Int = 0,
+        customIceBathHeightMm: Int = 0
     ) {
         val solidSinkPrice = when (solidSinkType) {
             SolidSinkType.SINK_400x400 -> sink400x400Price
@@ -60,7 +64,11 @@ class AddToCartUseCase(
             adjustableLegPricePerUnit = adjustableLegPricePerUnit,
             pocketHeightMm = calculationResult.pocketHeightMm,
             solidSinkType = solidSinkType.name,
-            solidSinkPrice = solidSinkPrice
+            solidSinkPrice = solidSinkPrice,
+            isCustomIceBath = isCustomIceBath,
+            customIceBathWidthMm = customIceBathWidthMm,
+            customIceBathDepthMm = customIceBathDepthMm,
+            customIceBathHeightMm = customIceBathHeightMm
         )
         cartRepository.add(item)
     }

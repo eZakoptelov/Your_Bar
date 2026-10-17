@@ -13,7 +13,7 @@ import com.example.yourbar.cart.data.entity.CartEntity
 
 @Database(
     entities = [WorkPriceEntity::class, PriceEntity::class, CartEntity::class],
-    version = 8,
+    version = 10,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -33,7 +33,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "yourbar.db"
                 )
-                    .fallbackToDestructiveMigration(false)
+                    .fallbackToDestructiveMigration(true)
                     .allowMainThreadQueries()
                     .build()
                     .also { INSTANCE = it }

@@ -2,7 +2,6 @@ package com.example.yourbar.budget.presentation.calculator.helper
 
 import android.content.SharedPreferences
 import com.example.yourbar.budget.domain.calculator.models.CalculationResult
-import com.example.yourbar.budget.domain.calculator.models.SolidSinkType
 import com.example.yourbar.budget.domain.calculator.models.SteelType
 import com.example.yourbar.budget.presentation.calculator.model.StationConfig
 import com.example.yourbar.cart.domain.usecase.AddToCartUseCase
@@ -53,7 +52,12 @@ class AddToCartHelper(
             sink400x400Price = sink400x400Price,
             sink400x500Price = sink400x500Price,
             sink500x500Price = sink500x500Price,
-            sink500x400Price = sink500x400Price
+            sink500x400Price = sink500x400Price,
+            isCustomIceBath = config.isCustomIceBath,
+            customIceBathWidthMm = config.customIceBathWidthMm,
+            customIceBathDepthMm = config.customIceBathDepthMm,
+            customIceBathHeightMm = config.customIceBathHeightMm
         )
+
     }
 }
