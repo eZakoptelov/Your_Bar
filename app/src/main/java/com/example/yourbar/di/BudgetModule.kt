@@ -1,7 +1,7 @@
+
 package com.example.yourbar.di
 
 import android.content.Context
-import com.example.yourbar.budget.data.calculator.CalculatorRepository
 import com.example.yourbar.price.data.repository.PriceRepository
 import com.example.yourbar.budget.domain.calculator.usecase.CalculateBudgetUseCase
 import com.example.yourbar.budget.domain.calculator.usecase.CalculatePipeMetersUseCase
@@ -11,14 +11,25 @@ import com.example.yourbar.budget.presentation.viewmodel.BudgetCalculatorViewMod
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
+import com.example.yourbar.budget.domain.calculator.usecase.CalculateParamsUseCase
 
 val budgetModule = module {
+
     single { CalculateBudgetUseCase() }
-    single { CalculatorRepository(get()) }
+
     single { CalculatePipeMetersUseCase() }
+
     factory { GetStationDetailsUseCase(get()) }
+
     single { PriceRepository(get()) }
-    viewModel { BudgetCalculatorViewModel(get()) }
+
+    viewModel {
+        BudgetCalculatorViewModel(
+            get(),
+            get()
+        )
+    }
+
     single {
         AddToCartHelper(
             addToCartUseCase = get(),
@@ -28,5 +39,4 @@ val budgetModule = module {
             )
         )
     }
-
 }

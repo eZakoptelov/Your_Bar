@@ -1,5 +1,6 @@
 package com.example.yourbar.cart.data.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -31,7 +32,28 @@ data class CartEntity(
     val solidSinkType: String?,
     val solidSinkPrice: Double,
     val isCustomIceBath: Boolean = false,
+    //Ванна для льда с кастомными размерами
     val customIceBathWidthMm: Int = 0,
     val customIceBathDepthMm: Int = 0,
-    val customIceBathHeightMm: Int = 0
+    val customIceBathHeightMm: Int = 0,
+    //Ванна для льда
+    val iceBathWidthMm: Int = 0,
+    val iceBathDepthMm: Int = 0,
+    val iceBathHeightMm: Int = 0,
+
+// Сварная мойка
+    val isWeldedSinkAdded: Boolean = false,
+    val weldedSinkWidthMm: Int = 0,
+    val weldedSinkDepthMm: Int = 0,
+    val weldedSinkHeightMm: Int = 0,
+    @ColumnInfo(defaultValue = "0")
+    val isDripTrayAdded: Boolean = false,
+    @ColumnInfo(defaultValue = "0")
+    val dripTrayWidthMm: Int = 0,
+    @ColumnInfo(defaultValue = "0")
+    val dripTrayDepthMm: Int = 0,
+    @ColumnInfo(defaultValue = "0")
+    val rinserCount: Int = 0,
+    @ColumnInfo(defaultValue = "'[]'")
+    val photoPathsJson: String = "[]"
 )

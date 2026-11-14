@@ -60,7 +60,7 @@
     <!-- Калькуляторы -->
     <fragment
         android:id="@+id/calc_budget_fragment"
-        android:name="com.example.yourbar.budget.presentation.calculator.BudgetCalculatorFragment"
+        android:name="com.example.yourbar.budget.presentation.fragment.BudgetCalculatorFragment"
         android:label="Budget Calculator" />
 
     <fragment
@@ -80,6 +80,13 @@
 
     <fragment
         android:id="@+id/stationDetailsFragment"
-        android:name="com.example.yourbar.budget.presentation.details.StationDetailsFragment"
+        android:name="com.example.yourbar.budget.presentation.fragment.StationDetailsFragment"
         android:label="Детали станции" />
+
+    <fragment
+        android:id="@+id/userStationDetailsFragment"
+        android:name="com.example.yourbar.cart.ui.fragment.UserStationDetailsFragment"
+        android:label="Барная станция"
+        tools:layout="@layout/fragment_user_station_details" />
+
 </navigation>

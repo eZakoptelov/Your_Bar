@@ -52,7 +52,8 @@ class PriceFragment : Fragment() {
             binding.etPriceSink400x400,
             binding.etPriceSink400x500,
             binding.etPriceSink500x500,
-            binding.etPriceSink500x400
+            binding.etPriceSink500x400,
+            binding.etPriceRinser
         )
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
@@ -92,6 +93,7 @@ class PriceFragment : Fragment() {
         binding.etPriceSink400x500.setText(prices.sink400x500PerPiece.toCleanString())
         binding.etPriceSink500x500.setText(prices.sink500x500PerPiece.toCleanString())
         binding.etPriceSink500x400.setText(prices.sink500x400PerPiece.toCleanString())
+        binding.etPriceRinser.setText(prices.rinserPerPiece.toCleanString())
 
         isLoading = false
     }
@@ -108,7 +110,8 @@ class PriceFragment : Fragment() {
             sink400x400PerPiece = binding.etPriceSink400x400.text.toString().toDoubleOrNull() ?: 0.0,
             sink400x500PerPiece = binding.etPriceSink400x500.text.toString().toDoubleOrNull() ?: 0.0,
             sink500x500PerPiece = binding.etPriceSink500x500.text.toString().toDoubleOrNull() ?: 0.0,
-            sink500x400PerPiece = binding.etPriceSink500x400.text.toString().toDoubleOrNull() ?: 0.0
+            sink500x400PerPiece = binding.etPriceSink500x400.text.toString().toDoubleOrNull() ?: 0.0,
+            rinserPerPiece = binding.etPriceRinser.text.toString().toDoubleOrNull() ?: 0.0
         )
 
         lifecycleScope.launch(Dispatchers.IO) {

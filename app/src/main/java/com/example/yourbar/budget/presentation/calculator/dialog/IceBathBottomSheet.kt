@@ -1,4 +1,4 @@
-package com.example.yourbar.budget.presentation.calculator
+package com.example.yourbar.budget.presentation.calculator.dialog
 
 import android.app.Dialog
 import android.os.Bundle

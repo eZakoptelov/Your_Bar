@@ -13,6 +13,7 @@ data class CartPricing(
     val sink400x500: Double,
     val sink500x500: Double,
     val sink500x400: Double,
+    val rinserPerPiece: Double,
     val weldingPrices: Map<String, Double>,
     val locksmithPrices: Map<String, Double>
 )

@@ -11,8 +11,7 @@ class WorkPriceRepository(private val dao: WorkPriceDao) {
         dao.observeByCategory("locksmith")
 
     suspend fun seedIfEmpty() {
-        if (dao.count() > 0) return
-
+        // Добавляем только отсутствующие строки, не очищая существующий прайс.
         val welding = listOf(
             "Сварка столешницы" to "шт",
             "Сварка кармана для бутылок" to "шт",
@@ -21,9 +20,7 @@ class WorkPriceRepository(private val dao: WorkPriceDao) {
             "Сварка цельнотянутой мойки" to "шт",
             "Сварка каркаса из 25 трубы" to "шт"
         )
-        welding.forEach { (title, unit) ->
-            dao.insert("welding", title, unit, 0)
-        }
+        welding.forEach { (title, unit) -> ensurePrice("welding", title, unit) }
 
         val locksmith = listOf(
             "Изготовление столешницы" to "шт",
@@ -35,10 +32,16 @@ class WorkPriceRepository(private val dao: WorkPriceDao) {
             "Изготовление борта" to "шт",
             "Изготовление съёмных перегородок" to "шт",
             "Проклейка основания столешницы(фанера)" to "шт",
-            "Зачистные работы" to "шт"
+            "Зачистные работы" to "шт",
+            "Перфорация изделия" to "шт",
+            "Установка ринзера" to "шт"
         )
-        locksmith.forEach { (title, unit) ->
-            dao.insert("locksmith", title, unit, 0)
+        locksmith.forEach { (title, unit) -> ensurePrice("locksmith", title, unit) }
+    }
+
+    private suspend fun ensurePrice(category: String, title: String, unit: String) {
+        if (!dao.exists(category, title)) {
+            dao.insert(category, title, unit, 0)
         }
     }
 

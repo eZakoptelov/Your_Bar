@@ -11,5 +11,6 @@ data class BudgetPrices(
     val sink400x400PerPiece: Double = 0.0,
     val sink400x500PerPiece: Double = 0.0,
     val sink500x500PerPiece: Double = 0.0,
-    val sink500x400PerPiece: Double = 0.0
+    val sink500x400PerPiece: Double = 0.0,
+    val rinserPerPiece: Double = 0.0
 )

@@ -33,7 +33,8 @@ class PriceRepository(
         sink400x400PerPiece = sink400x400PerPiece,
         sink400x500PerPiece = sink400x500PerPiece,
         sink500x500PerPiece = sink500x500PerPiece,
-        sink500x400PerPiece = sink500x400PerPiece
+        sink500x400PerPiece = sink500x400PerPiece,
+        rinserPerPiece = rinserPerPiece
     )
 
     private fun BudgetPrices.toEntity() = PriceEntity(
@@ -48,6 +49,7 @@ class PriceRepository(
         sink400x400PerPiece = sink400x400PerPiece,
         sink400x500PerPiece = sink400x500PerPiece,
         sink500x500PerPiece = sink500x500PerPiece,
-        sink500x400PerPiece = sink500x400PerPiece
+        sink500x400PerPiece = sink500x400PerPiece,
+        rinserPerPiece = rinserPerPiece
     )
 }

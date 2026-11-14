@@ -59,6 +59,10 @@ class CartAdapter(
                 if (item.faucetHoleCount > 0) append("\nОтверстий для смесителя: ${item.faucetHoleCount} шт")
                 if (item.backBoardCount > 0) append("\nЗадний борт: ${item.backBoardCount} шт")
                 if (item.adjustableLegCount > 0) append("\nРегулируемые опоры: ${item.adjustableLegCount} шт")
+                if (item.isDripTrayAdded) {
+                    append("\nКаплесборник: ${item.dripTrayWidthMm}×${item.dripTrayDepthMm} мм")
+                    if (item.rinserCount > 0) append("; ринзеров: ${item.rinserCount} шт. Ø120 мм")
+                }
                 if (item.solidSinkType != "NONE") {
                     val sinkLabel = when (item.solidSinkType) {
                         "SINK_400x400" -> "400×400"
@@ -68,6 +72,14 @@ class CartAdapter(
                         else -> item.solidSinkType
                     }
                     append("\nЦельнотянутая мойка: $sinkLabel мм")
+                    if (item.isWeldedSinkAdded) {
+                        append(
+                            "\nСварная мойка: " +
+                                    "${item.weldedSinkWidthMm}×" +
+                                    "${item.weldedSinkDepthMm}×" +
+                                    "${item.weldedSinkHeightMm} мм"
+                        )
+                    }
                 }
             }
             binding.tvItemDetails.visibility = View.VISIBLE

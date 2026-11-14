@@ -10,7 +10,15 @@ data class StationConfig(
     var isCustomIceBath: Boolean = false,
     var customIceBathWidthMm: Int = 0,
     var customIceBathDepthMm: Int = 0,
-    var customIceBathHeightMm: Int = 0
+    var customIceBathHeightMm: Int = 0,
+    var isWeldedSinkAdded: Boolean = false,
+    var weldedSinkWidthMm: Int = 0,
+    var weldedSinkDepthMm: Int = 0,
+    var weldedSinkHeightMm: Int = 0,
+    var isDripTrayAdded: Boolean = false,
+    var dripTrayWidthMm: Int = 0,
+    var dripTrayDepthMm: Int = 0,
+    var rinserCount: Int = 0
 ) {
     val pocketHeightMm: Int get() = if (pocketHeightChoice == 0) 260 else 210
     val isShelfAdded: Boolean get() = blenderShelfWidthMm > 0

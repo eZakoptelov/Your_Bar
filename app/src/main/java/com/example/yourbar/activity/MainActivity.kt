@@ -10,7 +10,7 @@ import androidx.core.view.updatePadding
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
-import androidx.navigation.ui.setupWithNavController
+import com.example.yourbar.utils.Constants
 import com.example.yourbar.R
 import com.example.yourbar.databinding.ActivityMainBinding
 
@@ -24,16 +24,15 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        isAdmin = intent.getBooleanExtra(LoginActivity.EXTRA_IS_ADMIN, false)
+        isAdmin = intent.getBooleanExtra(Constants.EXTRA_IS_ADMIN, false)
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
             val systemBars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars()
-            )
-            val ime = insets.getInsets(
-                WindowInsetsCompat.Type.ime()
             )
             val isKeyboardVisible = insets.isVisible(
                 WindowInsetsCompat.Type.ime()
@@ -43,13 +42,14 @@ class MainActivity : AppCompatActivity() {
                 left = systemBars.left,
                 top = systemBars.top,
                 right = systemBars.right,
-                bottom = if (isKeyboardVisible) {
-                    (ime.bottom - (125 * view.resources.displayMetrics.density).toInt())
-                        .coerceAtLeast(0)
-                } else {
-                    0
-                }
+                bottom = 0
             )
+
+            binding.bottomNav.visibility = if (isKeyboardVisible) {
+                View.GONE
+            } else {
+                View.VISIBLE
+            }
 
             insets
         }
@@ -71,9 +71,28 @@ class MainActivity : AppCompatActivity() {
             menu.findItem(R.id.dest_price)?.isVisible = false
             menu.findItem(R.id.dest_work_price)?.isVisible = false
         }
+        binding.bottomNav.setOnItemSelectedListener { item ->
+            if (item.itemId == R.id.dest_cart) {
+                val currentDestinationId = navController.currentDestination?.id
 
-        binding.bottomNav.setupWithNavController(navController)
+                if (currentDestinationId != R.id.dest_cart) {
+                    val options = androidx.navigation.NavOptions.Builder()
+                        .setPopUpTo(
+                            R.id.nav_graph,
+                            false
+                        )
+                        .setLaunchSingleTop(true)
+                        .build()
 
+                    navController.navigate(R.id.dest_cart, null, options)
+                }
+
+                true
+            } else {
+                androidx.navigation.ui.NavigationUI
+                    .onNavDestinationSelected(item, navController)
+            }
+        }
         navController.addOnDestinationChangedListener { _, destination, _ ->
             val calculatorDestinations = setOf(
                 R.id.calc_budget_fragment,

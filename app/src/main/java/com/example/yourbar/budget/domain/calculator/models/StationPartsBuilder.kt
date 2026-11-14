@@ -1,35 +1,25 @@
 package com.example.yourbar.budget.domain.calculator.models
 
+import com.example.yourbar.utils.Constants
+
 object StationPartsBuilder {
-
-    private const val AUTO_ADD_MM = 90
-    private const val POCKET_FRONT_H = 120
-    private const val POCKET_BACK_H = 260
-    private const val POCKET_DEPTH = 110
-    private const val POCKET_THICK = 1.5
-    private const val SINK_FIXED_H = 250
-    private const val SINK_REDUCE_D = 70
-    private const val SINK_REDUCE_W = 70
-    private const val PART_ADD_H = 5
-    private const val PART_REDUCE_D = 32
-
-    private const val SHELF_DEPTH = 230
-    private const val SHELF_HEIGHT = 310
-    private const val SHELF_THICK = 1.5
 
     fun build(
         params: CalculationInputParams,
         result: CalculationResult,
-        isAdmin: Boolean = true
+        isAdmin: Boolean = true,
+        pipeMeters: Double = 0.0
     ): List<StationPart> {
         val parts = mutableListOf<StationPart>()
         val steel = params.steelType.displayName
 
 
-
         // ── 1. Столешница ──
-        val countertopW = params.widthMm + AUTO_ADD_MM
-        val countertopD = params.depthMm + AUTO_ADD_MM
+        val countertopW = params.widthMm + Constants.AUTO_ADD_MM
+        val countertopD = params.depthMm + Constants.AUTO_ADD_MM
+
+        val countertopSteel = params.steelType.displayName
+        val countertopThickness = params.thicknessMm
 
         parts.add(
             StationPart(
@@ -37,14 +27,16 @@ object StationPartsBuilder {
                 dimensions = if (isAdmin) {
                     "${countertopW}×${countertopD} мм"
                 } else {
-                    "${params.widthMm}×${params.depthMm} мм"
+                    "${countertopW}×${countertopD} мм\n" +
+                            "Толщина стали: ${countertopThickness.toString().removeSuffix(".0")} мм"
                 },
-                steelType = steel,
-                thicknessMm = params.thicknessMm,
+                steelType = countertopSteel,
+                thicknessMm = countertopThickness,
                 weightKg = result.countertopWeightKg,
                 quantity = 1
             )
         )
+
 
         // ── 2. Карман для бутылок ──
         if (params.pocketCount > 0) {
@@ -60,14 +52,14 @@ object StationPartsBuilder {
                 StationPart(
                     title = "Карман для бутылок",
                     dimensions = if (isAdmin) {
-                        "${pocketWidthMm}×${POCKET_FRONT_H}×${POCKET_DEPTH} мм\n" +
+                        "${pocketWidthMm}×${Constants.POCKET_FRONT_H}×${Constants.POCKET_DEPTH} мм\n" +
                                 "Задняя стенка ${params.pocketHeightMm} мм\n" +
-                                "Боковые стенки: 2 шт × ${params.pocketHeightMm - 10}×${POCKET_DEPTH} мм"
+                                "Боковые стенки: 2 шт × ${params.pocketHeightMm - 10}×${Constants.POCKET_DEPTH} мм"
                     } else {
                         "${pocketWidthMm} мм"
                     },
                     steelType = "AISI 430",
-                    thicknessMm = POCKET_THICK,
+                    thicknessMm = Constants.POCKET_THICK,
                     weightKg = pocketWeight,
                     quantity = params.pocketCount
                 )
@@ -91,11 +83,11 @@ object StationPartsBuilder {
                 else params.widthMm - params.solidSinkType.widthMm - 120
             } else {
                 if (isAdmin) params.widthMm - 70
-                else params.widthMm - SINK_REDUCE_W
+                else params.widthMm - Constants.SINK_REDUCE_W
             }
-            sinkD = params.depthMm - SINK_REDUCE_D
-            sinkH = SINK_FIXED_H
-            displayH = if (isAdmin) SINK_FIXED_H + 15 else SINK_FIXED_H
+            sinkD = params.depthMm - Constants.SINK_REDUCE_D
+            sinkH = Constants.SINK_FIXED_H
+            displayH = if (isAdmin) Constants.SINK_FIXED_H + 15 else Constants.SINK_FIXED_H
         }
 
         parts.add(
@@ -131,7 +123,7 @@ object StationPartsBuilder {
                         params.widthMm - 100
                     }
                     val userSinkD = params.depthMm - 100
-                    "${userSinkW}×${userSinkD}×${SINK_FIXED_H} мм"
+                    "${userSinkW}×${userSinkD}×${Constants.SINK_FIXED_H} мм"
                 },
 
                 steelType = "AISI 304",
@@ -155,6 +147,89 @@ object StationPartsBuilder {
                     quantity = 1
                 )
             )
+        }
+        // ── 3b. Сварная мойка ──
+        if (params.isWeldedSinkAdded) {
+            parts.add(
+                StationPart(
+                    title = "Сварная мойка",
+                    dimensions = "${params.weldedSinkWidthMm}×" +
+                            "${params.weldedSinkDepthMm}×" +
+                            "${params.weldedSinkHeightMm} мм",
+                    steelType = "AISI 304",
+                    thicknessMm = 1.0,
+                    weightKg = result.weldedSinkWeightKg,
+                    quantity = 1
+                )
+            )
+        }
+
+        // ── 3c. Каплесборник: ванночка и перфорированная поверхность ──
+        if (params.isDripTrayAdded) {
+            val trayBlankWidthMm = params.dripTrayWidthMm + 60
+            val trayBlankDepthMm = params.dripTrayDepthMm + 60
+            val dripTrayBendDescription =
+                "Загибы: 30 мм с каждой стороны (60 мм суммарно по ширине и глубине)"
+
+            if (isAdmin) {
+                parts.add(
+                    StationPart(
+                        title = "Каплесборник — ванночка",
+                        dimensions = "Габариты готового изделия: ${params.dripTrayWidthMm}×${params.dripTrayDepthMm}×30 мм\n" +
+                                "Размер заготовки: ${trayBlankWidthMm}×${trayBlankDepthMm} мм\n" +
+                                "$dripTrayBendDescription\n" +
+                                "Высота борта: 30 мм (60/2)",
+                        steelType = "AISI 430",
+                        thicknessMm = 1.0,
+                        weightKg = result.dripTrayBodyWeightKg,
+                        quantity = 1
+                    )
+                )
+
+                parts.add(
+                    StationPart(
+                        title = "Перфорированная поверхность каплесборника",
+                        dimensions = "Габариты: ${params.dripTrayWidthMm}×${params.dripTrayDepthMm}×30 мм\n" +
+                                "Размер заготовки: ${trayBlankWidthMm}×${trayBlankDepthMm} мм\n" +
+                                dripTrayBendDescription + "\n" +
+                                "Высота загиба: 30 мм (60/2)",
+                        steelType = "AISI 430",
+                        thicknessMm = 1.0,
+                        weightKg = result.dripTraySurfaceWeightKg,
+                        quantity = 1
+                    )
+                )
+            } else {
+                val rinserDescription = if (params.rinserCount > 0) {
+                    "\nРинзер: ${params.rinserCount} шт. (Ø120 мм)"
+                } else {
+                    ""
+                }
+
+                parts.add(
+                    StationPart(
+                        title = "Каплесборник",
+                        dimensions = "${params.dripTrayWidthMm}×${params.dripTrayDepthMm} мм$rinserDescription",
+                        steelType = "—",
+                        thicknessMm = 0.0,
+                        weightKg = 0.0,
+                        quantity = 1
+                    )
+                )
+            }
+
+            if (isAdmin && params.rinserCount > 0) {
+                parts.add(
+                    StationPart(
+                        title = "Ринзер",
+                        dimensions = "Ø120 мм",
+                        steelType = "—",
+                        thicknessMm = 0.0,
+                        weightKg = 0.0,
+                        quantity = params.rinserCount
+                    )
+                )
+            }
         }
 
         // ── 4. Перфорированная вставка (только админ) ──
@@ -192,8 +267,8 @@ object StationPartsBuilder {
 
         // ── 5. Съёмные перегородки (только админ) ──
         if (isAdmin) {
-            val part12H = sinkH + PART_ADD_H
-            val part12D = sinkD - PART_REDUCE_D
+            val part12H = sinkH + Constants.PART_ADD_H
+            val part12D = sinkD - Constants.PART_REDUCE_D
 
             val userW: Int
             if (params.isCustomIceBath && params.customIceBathWidthMm > 0) {
@@ -207,7 +282,7 @@ object StationPartsBuilder {
             }
 
             val part3W = userW - 220
-            val part3H = sinkH + PART_ADD_H
+            val part3H = sinkH + Constants.PART_ADD_H
 
             val partitionsDesc = if (part3W > 0) {
                 "Перегородки 1–2: ${part12H}×${part12D} мм\nПерегородка 3: ${part3H}×${part3W} мм"
@@ -231,20 +306,20 @@ object StationPartsBuilder {
 
         // ── 6. Полка для блендера ──
         if (params.isShelfAdded && result.blenderShelfWeightKg > 0.0) {
-            val shelfSideH = SHELF_HEIGHT - 10
-            val shelfSideD = SHELF_DEPTH - 10
+            val shelfSideH = Constants.SHELF_HEIGHT - 10
+            val shelfSideD = Constants.SHELF_DEPTH - 10
 
             parts.add(
                 StationPart(
                     title = "Полка для блендера",
                     dimensions = if (isAdmin) {
-                        "${params.blenderShelfWidthMm}×${SHELF_DEPTH}×${SHELF_HEIGHT} мм\n" +
+                        "${params.blenderShelfWidthMm}×${Constants.SHELF_DEPTH}×${Constants.SHELF_HEIGHT} мм\n" +
                                 "боковые стенки: 2 шт × ${shelfSideH}×${shelfSideD} мм (треугольник)"
                     } else {
                         "${params.blenderShelfWidthMm} мм"
                     },
                     steelType = "AISI 430",
-                    thicknessMm = SHELF_THICK,
+                    thicknessMm = Constants.SHELF_THICK,
                     weightKg = result.blenderShelfWeightKg,
                     quantity = 1
                 )
@@ -319,6 +394,19 @@ object StationPartsBuilder {
                     thicknessMm = 0.0,
                     weightKg = result.adjustableLegCount * 0.04,
                     quantity = result.adjustableLegCount
+                )
+            )
+        }
+        // ── 11. Профильная труба 25×25 (только админ) ──
+        if (isAdmin && pipeMeters > 0.0) {
+            parts.add(
+                StationPart(
+                    title = "Профильная нержавеющая труба 25×25 мм",
+                    dimensions = "${String.format("%.2f", pipeMeters)} м.п.",
+                    steelType = "—",
+                    thicknessMm = 0.0,
+                    weightKg = 0.0,
+                    quantity = 1
                 )
             )
         }

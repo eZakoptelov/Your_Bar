@@ -5,14 +5,12 @@ import com.example.yourbar.budget.domain.calculator.models.CalculationResult
 import com.example.yourbar.budget.domain.calculator.models.SteelType
 import com.example.yourbar.budget.presentation.calculator.model.StationConfig
 import com.example.yourbar.cart.domain.usecase.AddToCartUseCase
+import com.example.yourbar.utils.Constants
 
 class AddToCartHelper(
     private val addToCartUseCase: AddToCartUseCase,
     private val sharedPreferences: SharedPreferences
 ) {
-    companion object {
-        private const val KEY_ADJUSTABLE_LEG = "price_adjustable_leg"
-    }
 
     suspend fun execute(
         name: String,
@@ -26,7 +24,7 @@ class AddToCartHelper(
         pipeMeters: Double
     ) {
         val adjustableLegPricePerUnit =
-            sharedPreferences.getFloat(KEY_ADJUSTABLE_LEG, 0f).toDouble()
+            sharedPreferences.getFloat(Constants.KEY_ADJUSTABLE_LEG, 0f).toDouble()
 
         val sink400x400Price = sharedPreferences.getFloat("price_sink_400x400", 0f).toDouble()
         val sink400x500Price = sharedPreferences.getFloat("price_sink_400x500", 0f).toDouble()
@@ -56,7 +54,15 @@ class AddToCartHelper(
             isCustomIceBath = config.isCustomIceBath,
             customIceBathWidthMm = config.customIceBathWidthMm,
             customIceBathDepthMm = config.customIceBathDepthMm,
-            customIceBathHeightMm = config.customIceBathHeightMm
+            customIceBathHeightMm = config.customIceBathHeightMm,
+            isWeldedSinkAdded = config.isWeldedSinkAdded,
+            weldedSinkWidthMm = config.weldedSinkWidthMm,
+            weldedSinkDepthMm = config.weldedSinkDepthMm,
+            weldedSinkHeightMm = config.weldedSinkHeightMm,
+            isDripTrayAdded = config.isDripTrayAdded,
+            dripTrayWidthMm = config.dripTrayWidthMm,
+            dripTrayDepthMm = config.dripTrayDepthMm,
+            rinserCount = config.rinserCount
         )
 
     }

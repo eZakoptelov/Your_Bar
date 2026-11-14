@@ -16,11 +16,14 @@ import com.example.yourbar.cart.data.mapper.toCartPrices
 import com.example.yourbar.price.data.repository.PriceRepository
 import com.example.yourbar.cart.data.mapper.toCartPricing
 import com.example.yourbar.cart.domain.CartItem
+import com.example.yourbar.cart.data.storage.StationPhotoStorage
 import com.example.yourbar.cart.domain.repository.CartRepository
 import com.example.yourbar.cart.ui.adapter.CartAdapter
 import com.example.yourbar.databinding.FragmentCartBinding
 import com.example.yourbar.workprice.data.WorkPriceRepository
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.koin.android.ext.android.inject
 import com.example.yourbar.cart.domain.model.Prices
 import com.example.yourbar.cart.domain.usecase.CalculateCartTotalUseCase
@@ -62,19 +65,42 @@ class CartFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { root, insets ->
+            val keyboardVisible = insets.isVisible(WindowInsetsCompat.Type.ime())
+            val imeBottom = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+
+            root.updatePadding(
+                bottom = if (keyboardVisible) imeBottom else 0
+            )
+
+            insets
+        }
         adapter = CartAdapter(
             isAdmin = isAdmin,
             onRemove = { id ->
                 viewLifecycleOwner.lifecycleScope.launch {
                     cartRepository.remove(id)
+                    val appContext = requireContext().applicationContext
+                    withContext(Dispatchers.IO) {
+                        StationPhotoStorage.deleteStation(appContext, id)
+                    }
                 }
             },
+
             onClick = { item ->
                 val bundle = Bundle().apply {
                     putParcelable("cart_item", item)
                 }
-                findNavController().navigate(R.id.stationDetailsFragment, bundle)
+
+                val destination = if (isAdmin) {
+                    R.id.stationDetailsFragment
+                } else {
+                    R.id.userStationDetailsFragment
+                }
+
+                findNavController().navigate(destination, bundle)
             },
+
             onEdit = { item ->                                              // ← добавлено
                 val bundle = Bundle().apply {
                     putParcelable("edit_cart_item", item)
@@ -112,10 +138,16 @@ class CartFragment : Fragment() {
             discountPercent = if (text.isEmpty()) 0.0 else text.toDoubleOrNull() ?: 0.0
             updateTotal(currentItems)
         }
-
         binding.btnClearCart.setOnClickListener {
             viewLifecycleOwner.lifecycleScope.launch {
+                val stationIds = currentItems.map { it.id }
                 cartRepository.clear()
+                val appContext = requireContext().applicationContext
+                withContext(Dispatchers.IO) {
+                    stationIds.forEach { id ->
+                        StationPhotoStorage.deleteStation(appContext, id)
+                    }
+                }
             }
         }
 
@@ -183,7 +215,8 @@ class CartFragment : Fragment() {
 
     }
     override fun onDestroyView() {
-        super.onDestroyView()
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root, null)
         _binding = null
+        super.onDestroyView()
     }
 }

@@ -509,6 +509,49 @@
                     android:layout_marginStart="8dp"/>
             </LinearLayout>
 
+            <!-- Строка 12: Ринзер -->
+            <LinearLayout
+                android:id="@+id/rowRinser"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:weightSum="1"
+                app:layout_constraintTop_toBottomOf="@id/rowSink500x400"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginTop="16dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.55"
+                    android:text="Ринзер (Ø120 мм), цена за шт."
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/black" />
+
+                <EditText
+                    android:id="@+id/etPriceRinser"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.45"
+                    android:inputType="numberDecimal"
+                    android:maxLines="1"
+                    android:hint="@string/Enter_price"
+                    android:textStyle="bold"
+                    android:textColor="@color/Crimson"
+                    android:textColorHint="#999999"
+                    android:textSize="18sp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_edit_text_underline"
+                    android:paddingBottom="6dp"
+                    android:paddingTop="6dp"
+                    android:layout_marginStart="8dp" />
+            </LinearLayout>
+
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
 

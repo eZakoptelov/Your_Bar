@@ -1,4 +1,4 @@
-package com.example.yourbar.budget.presentation.details
+package com.example.yourbar.budget.presentation.fragment
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -10,10 +10,12 @@ import com.example.yourbar.R
 import com.example.yourbar.budget.domain.calculator.models.SolidSinkType
 import com.example.yourbar.budget.domain.calculator.models.SteelType
 import com.example.yourbar.budget.domain.calculator.usecase.GetStationDetailsUseCase
+import com.example.yourbar.budget.presentation.adapter.StationPartsAdapter
 import com.example.yourbar.cart.domain.CartItem
 import com.example.yourbar.databinding.FragmentStationDetailsBinding
-import org.koin.android.ext.android.inject
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import java.text.DecimalFormat
+import org.koin.android.ext.android.inject
 
 class StationDetailsFragment : Fragment() {
 
@@ -39,7 +41,7 @@ class StationDetailsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         val bottomNav =
-            requireActivity().findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(
+            requireActivity().findViewById<BottomNavigationView>(
                 R.id.bottom_nav
             )
         bottomNav.visibility = View.GONE
@@ -60,15 +62,14 @@ class StationDetailsFragment : Fragment() {
         binding.tvStationDimensions.text =
             "Габариты: ${item.widthMm}×${item.depthMm}×${item.heightMm} мм"
 
-        // Общий вес и труба — только админу
+// Общий вес — только админу
         if (isAdmin) {
-            binding.tvStationTotalWeight.text = "Общий вес: ${df.format(item.totalWeightKg)} кг"
+            binding.tvStationTotalWeight.text =
+                "Общий вес: ${df.format(item.totalWeightKg)} кг"
+
             binding.tvStationTotalWeight.visibility = View.VISIBLE
-            binding.tvStationPipe.text = "Труба 25×25: ${df.format(item.pipeMeters)} мп"
-            binding.tvStationPipe.visibility = View.VISIBLE
         } else {
             binding.tvStationTotalWeight.visibility = View.GONE
-            binding.tvStationPipe.visibility = View.GONE
         }
 
         val steelType = when (item.steelType) {
@@ -92,7 +93,16 @@ class StationDetailsFragment : Fragment() {
             isCustomIceBath = item.isCustomIceBath,
             customIceBathWidthMm = item.customIceBathWidthMm,
             customIceBathDepthMm = item.customIceBathDepthMm,
-            customIceBathHeightMm = item.customIceBathHeightMm
+            customIceBathHeightMm = item.customIceBathHeightMm,
+            isWeldedSinkAdded = item.isWeldedSinkAdded,
+            weldedSinkWidthMm = item.weldedSinkWidthMm,
+            weldedSinkDepthMm = item.weldedSinkDepthMm,
+            weldedSinkHeightMm = item.weldedSinkHeightMm,
+            isDripTrayAdded = item.isDripTrayAdded,
+            dripTrayWidthMm = item.dripTrayWidthMm,
+            dripTrayDepthMm = item.dripTrayDepthMm,
+            rinserCount = item.rinserCount,
+            pipeMeters = item.pipeMeters
         )
 
         adapter.submitList(parts)

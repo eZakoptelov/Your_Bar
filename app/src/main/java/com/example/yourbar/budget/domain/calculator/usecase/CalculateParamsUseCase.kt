@@ -1,13 +1,12 @@
 package com.example.yourbar.budget.domain.calculator.usecase
 
-import com.example.yourbar.budget.data.calculator.CalculatorRepository
 import com.example.yourbar.budget.domain.calculator.models.CalculationInputParams
 import com.example.yourbar.budget.domain.calculator.models.CalculationResult
 import com.example.yourbar.budget.domain.calculator.models.SolidSinkType
 import com.example.yourbar.budget.domain.calculator.models.SteelType
 
 class CalculateParamsUseCase(
-    private val repository: CalculatorRepository
+    private val calculateBudgetUseCase: CalculateBudgetUseCase
 ) {
     fun execute(
         widthMm: Int,
@@ -26,7 +25,12 @@ class CalculateParamsUseCase(
         isCustomIceBath: Boolean = false,
         customIceBathWidthMm: Int = 0,
         customIceBathDepthMm: Int = 0,
-        customIceBathHeightMm: Int = 0
+        customIceBathHeightMm: Int = 90,
+        isWeldedSinkAdded: Boolean = false,
+        weldedSinkWidthMm: Int = 0,
+        weldedSinkDepthMm: Int = 0,
+        weldedSinkHeightMm: Int = 0
+
     ): CalculationResult {
         val params = CalculationInputParams(
             widthMm = widthMm,
@@ -45,8 +49,16 @@ class CalculateParamsUseCase(
             isCustomIceBath = isCustomIceBath,
             customIceBathWidthMm = customIceBathWidthMm,
             customIceBathDepthMm = customIceBathDepthMm,
-            customIceBathHeightMm = customIceBathHeightMm
+            customIceBathHeightMm = customIceBathHeightMm,
+            isWeldedSinkAdded = isWeldedSinkAdded,
+            weldedSinkWidthMm = weldedSinkWidthMm,
+            weldedSinkDepthMm = weldedSinkDepthMm,
+            weldedSinkHeightMm = weldedSinkHeightMm
         )
-        return repository.calculate(params)
+
+        return calculateBudgetUseCase.execute(params)
+    }
+    fun execute(params: CalculationInputParams): CalculationResult {
+        return calculateBudgetUseCase.execute(params)
     }
 }

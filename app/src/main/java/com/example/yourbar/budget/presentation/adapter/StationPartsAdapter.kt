@@ -1,4 +1,4 @@
-package com.example.yourbar.budget.presentation.details
+package com.example.yourbar.budget.presentation.adapter
 
 import android.view.LayoutInflater
 import android.view.View
@@ -29,6 +29,8 @@ class StationPartsAdapter :
         fun bind(part: StationPart) {
             binding.tvPartTitle.text = part.title
 
+            val isPipePart = part.title == "Профильная нержавеющая труба 25×25 мм"
+
             val isSimpleItem = part.title == "Отверстие для смесителя"
                     || part.title == "Задний борт"
                     || part.title == "Регулируемая опора"
@@ -37,11 +39,19 @@ class StationPartsAdapter :
                 binding.tvPartDimensions.visibility = View.GONE
             } else {
                 binding.tvPartDimensions.visibility = View.VISIBLE
-                binding.tvPartDimensions.text = "Размеры: ${part.dimensions}"
+
+                binding.tvPartDimensions.text = if (isPipePart) {
+                    "Общая длина: ${part.dimensions}"
+                } else {
+                    "Размеры: ${part.dimensions}"
+                }
             }
 
-            binding.tvPartQuantity.visibility = View.VISIBLE
-            binding.tvPartQuantity.text = "Количество: ${part.quantity} шт"
+            binding.tvPartQuantity.visibility =
+                if (isPipePart || part.title == "Каплесборник") View.GONE else View.VISIBLE
+
+            binding.tvPartQuantity.text =
+                "Количество: ${part.quantity} шт"
 
             if (part.steelType == "—") {
                 binding.tvPartMaterial.visibility = View.GONE

@@ -18,7 +18,12 @@ data class CalculationInputParams(
     val customIceBathWidthMm: Int = 0,
     val customIceBathDepthMm: Int = 0,
     val customIceBathHeightMm: Int = 90,
-
-
-
+    val isWeldedSinkAdded: Boolean = false,
+    val weldedSinkWidthMm: Int = 0,
+    val weldedSinkDepthMm: Int = 0,
+    val weldedSinkHeightMm: Int = 0,
+    val isDripTrayAdded: Boolean = false,
+    val dripTrayWidthMm: Int = 0,
+    val dripTrayDepthMm: Int = 0,
+    val rinserCount: Int = 0
     )

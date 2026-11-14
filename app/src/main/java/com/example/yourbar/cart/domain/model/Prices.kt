@@ -11,5 +11,6 @@ data class Prices(
     val sink400x400: Double,
     val sink400x500: Double,
     val sink500x500: Double,
-    val sink500x400: Double
+    val sink500x400: Double,
+    val rinserPerPiece: Double
 )

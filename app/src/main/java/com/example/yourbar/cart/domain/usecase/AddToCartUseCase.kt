@@ -31,7 +31,15 @@ class AddToCartUseCase(
         isCustomIceBath: Boolean = false,
         customIceBathWidthMm: Int = 0,
         customIceBathDepthMm: Int = 0,
-        customIceBathHeightMm: Int = 0
+        customIceBathHeightMm: Int = 0,
+        isWeldedSinkAdded: Boolean = false,
+        weldedSinkWidthMm: Int = 0,
+        weldedSinkDepthMm: Int = 0,
+        weldedSinkHeightMm: Int = 0,
+        isDripTrayAdded: Boolean = false,
+        dripTrayWidthMm: Int = 0,
+        dripTrayDepthMm: Int = 0,
+        rinserCount: Int = 0
     ) {
         val solidSinkPrice = when (solidSinkType) {
             SolidSinkType.SINK_400x400 -> sink400x400Price
@@ -68,7 +76,18 @@ class AddToCartUseCase(
             isCustomIceBath = isCustomIceBath,
             customIceBathWidthMm = customIceBathWidthMm,
             customIceBathDepthMm = customIceBathDepthMm,
-            customIceBathHeightMm = customIceBathHeightMm
+            customIceBathHeightMm = customIceBathHeightMm,
+            iceBathWidthMm = calculationResult.iceBathWidthMm,
+            iceBathDepthMm = calculationResult.iceBathDepthMm,
+            iceBathHeightMm = calculationResult.iceBathHeightMm,
+            isWeldedSinkAdded = isWeldedSinkAdded,
+            weldedSinkWidthMm = weldedSinkWidthMm,
+            weldedSinkDepthMm = weldedSinkDepthMm,
+            weldedSinkHeightMm = weldedSinkHeightMm,
+            isDripTrayAdded = isDripTrayAdded,
+            dripTrayWidthMm = dripTrayWidthMm,
+            dripTrayDepthMm = dripTrayDepthMm,
+            rinserCount = rinserCount
         )
         cartRepository.add(item)
     }

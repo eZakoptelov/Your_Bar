@@ -1,6 +1,6 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-      android:id="@+id/main"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -16,21 +16,24 @@
         app:layout_constraintTop_toTopOf="parent"
         app:navGraph="@navigation/nav_graph" />
 
+
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_nav"
         android:layout_width="0dp"
-        android:layout_height="110dp"
+        android:layout_height="wrap_content"
         android:background="@color/white"
+        android:minHeight="56dp"
         app:itemActiveIndicatorStyle="@null"
-        app:itemIconSize="20dp"
+        app:itemIconSize="16dp"
         app:itemIconTint="@color/bottom_nav_tint"
-        app:itemPaddingTop="2dp"
+        app:itemPaddingTop="12dp"
+        app:itemRippleColor="@android:color/transparent"
         app:itemTextColor="@color/bottom_nav_tint"
         app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:menu="@menu/bottom_nav_menu"
-        app:paddingBottomSystemWindowInsets="false" />
+        app:paddingBottomSystemWindowInsets="false" />/>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -28,7 +28,8 @@ class CartPriceCalculator {
                     item.insulationAreaSqM * pricing.insulation +
                     plywoodAreaSqM * pricing.plywood +
                     item.adjustableLegCount * pricing.adjustableLeg +
-                    solidSinkPrice
+                    solidSinkPrice +
+                    (if (item.isDripTrayAdded) item.rinserCount * pricing.rinserPerPiece else 0.0)
 
         return materialPrice +
                 calculateWeldingCost(item, pricing.weldingPrices) +
@@ -52,6 +53,7 @@ class CartPriceCalculator {
     }
 
 
+
     private fun calculateWeldingCost(
         item: CartItem,
         prices: Map<String, Double>
@@ -62,6 +64,9 @@ class CartPriceCalculator {
         val weldPocket = prices["Сварка кармана для бутылок"] ?: 0.0
         val weldSolidSink = prices["Сварка цельнотянутой мойки"] ?: 0.0
         val weldBlenderShelf = prices["Сварка полки для блендера"] ?: 0.0
+
+        // Сварка каплесборника
+        val weldDripTray = prices["Сварка каплесборника"] ?: 0.0
 
         return weldCountertop +
                 weldFrame +
@@ -78,8 +83,10 @@ class CartPriceCalculator {
                 } else {
                     0.0
                 }) +
-                (if (item.isBlenderShelfAdded) weldBlenderShelf else 0.0)
+                (if (item.isBlenderShelfAdded) weldBlenderShelf else 0.0) +
+                (if (item.isDripTrayAdded) weldDripTray else 0.0)
     }
+
 
     private fun calculateLocksmithCost(
         item: CartItem,
@@ -95,6 +102,8 @@ class CartPriceCalculator {
         val lockBlenderShelf = prices["Изготовление полки для блендера"] ?: 0.0
         val lockPocket = prices["Изготовление кармана для бутылок"] ?: 0.0
         val lockCleaning = prices["Зачистные работы"] ?: 0.0
+        val lockDripTrayPerforation = prices["Изготовление каплесборника"] ?: 0.0
+        val lockRinserInstallation = prices["Установка ринзера"] ?: 0.0
 
         return lockCountertop +
                 lockWeldedSink +
@@ -117,6 +126,8 @@ class CartPriceCalculator {
                     lockPocket * item.pocketsCount
                 } else {
                     0.0
-                })
+                }) +
+                (if (item.isDripTrayAdded) lockDripTrayPerforation else 0.0) +
+                (if (item.isDripTrayAdded && item.rinserCount > 0) lockRinserInstallation * item.rinserCount else 0.0)
     }
 }

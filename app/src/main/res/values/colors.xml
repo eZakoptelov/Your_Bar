@@ -17,7 +17,12 @@
     <color name="Crimson">#DC143C</color>
     <color name="shelf_button_default">#CCCCCC</color>
     <color name="shelf_button_added">#2E7D32</color> <!-- Зелёный -->
-
+    <color name="neon_sage">#7C9A7E</color>
+    <color name="neon_violet">#8A2BE2</color>
+    <color name="neon_green">#39FF14</color>      <!-- яркий зелёный неон --><!-- основной фиолетовый -->
+    <color name="steel">#C3C9CE</color>            <!-- нержавейка (текст/иконка) -->
+    <color name="button_core_light">#F5F7FA</color> <!-- светлая подложка кнопки -->
+    <color name="steel_dark">#3A4148</color>
 
     <color name="red_alert">#FF3B30</color>        <!-- красный для «Убрать» -->
     <color name="light_gray_toggle">#F5F5F5</color> <!-- нейтральный для «Вернуть» -->

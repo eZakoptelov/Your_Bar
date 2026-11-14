@@ -25,19 +25,46 @@ data class CartItem(
     val faucetHolePricePerUnit: Double = 0.0,
     val backBoardCount: Int = 0,
     val backBoardPricePerUnit: Double = 0.0,
-    val adjustableLegCount: Int = 4,                 // ← новая опора
-    val adjustableLegPricePerUnit: Double = 0.0,  // ← цена за штуку
+    val adjustableLegCount: Int = 4,
+    val adjustableLegPricePerUnit: Double = 0.0,
     val pocketHeightMm: Int = 260,
     val solidSinkType: String? = "NONE",
     val solidSinkPrice: Double = 0.0,
+
+    // Пользовательская ванна для льда
     val isCustomIceBath: Boolean = false,
     val customIceBathWidthMm: Int = 0,
     val customIceBathDepthMm: Int = 0,
     val customIceBathHeightMm: Int = 0,
 
-    ) : Parcelable {
+    // Рассчитанные размеры ванны для льда
+    val iceBathWidthMm: Int = 0,
+    val iceBathDepthMm: Int = 0,
+    val iceBathHeightMm: Int = 0,
+
+// Сварная мойка
+    val isWeldedSinkAdded: Boolean = false,
+    val weldedSinkWidthMm: Int = 0,
+    val weldedSinkDepthMm: Int = 0,
+    val weldedSinkHeightMm: Int = 0,
+
+    // Каплесборник и ринзеры
+    val isDripTrayAdded: Boolean = false,
+    val dripTrayWidthMm: Int = 0,
+    val dripTrayDepthMm: Int = 0,
+    val rinserCount: Int = 0,
+
+    // Постоянно сохранённые фотографии этой барной станции.
+    val photoPaths: List<String> = emptyList()
+
+) : Parcelable {
+
     val displayName: String
-        get() = if (name.isNotBlank()) name else "Станция ${widthMm}×${depthMm}×${heightMm} мм"
+        get() = if (name.isNotBlank()) {
+            name
+        } else {
+            "Станция ${widthMm}×${depthMm}×${heightMm} мм"
+        }
 
     val faucetHoleTotalPrice: Double
         get() = faucetHoleCount * faucetHolePricePerUnit
@@ -45,6 +72,6 @@ data class CartItem(
     val backBoardTotalPrice: Double
         get() = backBoardCount * backBoardPricePerUnit
 
-    val adjustableLegTotalPrice: Double              // ← общая цена опор
+    val adjustableLegTotalPrice: Double
         get() = adjustableLegCount * adjustableLegPricePerUnit
 }

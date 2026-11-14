@@ -11,7 +11,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.example.yourbar.R
-import com.example.yourbar.activity.LoginActivity
+import com.example.yourbar.utils.Constants
 import com.example.yourbar.activity.MainActivity
 import com.example.yourbar.profile.ProfileManager
 import com.google.android.material.button.MaterialButton
@@ -35,6 +35,7 @@ class ProfileFragment : Fragment() {
     private lateinit var etAdminPassword: EditText
     private lateinit var btnConfirmAdmin: MaterialButton
     private lateinit var btnCancelAdmin: MaterialButton
+    private lateinit var btnExitAdmin: MaterialButton
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -44,12 +45,22 @@ class ProfileFragment : Fragment() {
         return inflater.inflate(R.layout.fragment_profile, container, false)
     }
 
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
         initViews(view)
+
+        val isAdmin = requireActivity().intent.getBooleanExtra(
+            Constants.EXTRA_IS_ADMIN,
+            false
+        )
+        btnExitAdmin.visibility = if (isAdmin) View.VISIBLE else View.GONE
+
         updateProfileUI()
         setupListeners()
     }
+
 
     private fun initViews(view: View) {
         tvProfileName = view.findViewById(R.id.tvProfileName)
@@ -64,8 +75,8 @@ class ProfileFragment : Fragment() {
         etAdminPassword = view.findViewById(R.id.etAdminPassword)
         btnConfirmAdmin = view.findViewById(R.id.btnConfirmAdmin)
         btnCancelAdmin = view.findViewById(R.id.btnCancelAdmin)
+        btnExitAdmin = view.findViewById(R.id.btnExitAdmin)
     }
-
     private fun updateProfileUI() {
         val name = ProfileManager.getProfileName(requireContext())
         if (name != null) {
@@ -116,7 +127,7 @@ class ProfileFragment : Fragment() {
             val entered = etAdminPassword.text.toString()
             if (entered == ADMIN_PASSWORD) {
                 val intent = Intent(requireContext(), MainActivity::class.java)
-                intent.putExtra(LoginActivity.EXTRA_IS_ADMIN, true)
+                intent.putExtra(Constants.EXTRA_IS_ADMIN, true)
                 intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
                 startActivity(intent)
                 requireActivity().finish()
@@ -124,6 +135,17 @@ class ProfileFragment : Fragment() {
                 Toast.makeText(requireContext(), "Неверный пароль", Toast.LENGTH_SHORT).show()
                 etAdminPassword.text.clear()
             }
+        }
+
+        btnExitAdmin.setOnClickListener {
+            val intent = Intent(requireContext(), MainActivity::class.java)
+            intent.putExtra(Constants.EXTRA_IS_ADMIN, false)
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                    Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_CLEAR_TASK
+
+            startActivity(intent)
+            requireActivity().finish()
         }
     }
 

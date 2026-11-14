@@ -15,6 +15,7 @@ fun BudgetPrices.toCartPrices(): Prices {
         sink400x400 = sink400x400PerPiece,
         sink400x500 = sink400x500PerPiece,
         sink500x500 = sink500x500PerPiece,
-        sink500x400 = sink500x400PerPiece
+        sink500x400 = sink500x400PerPiece,
+        rinserPerPiece = rinserPerPiece
     )
 }

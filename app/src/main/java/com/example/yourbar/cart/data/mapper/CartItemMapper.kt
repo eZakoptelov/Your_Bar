@@ -2,6 +2,7 @@ package com.example.yourbar.cart.data.mapper
 
 import com.example.yourbar.cart.data.entity.CartEntity
 import com.example.yourbar.cart.domain.CartItem
+import org.json.JSONArray
 
 fun CartEntity.toDomain(): CartItem = CartItem(
     id = id,
@@ -31,7 +32,19 @@ fun CartEntity.toDomain(): CartItem = CartItem(
     isCustomIceBath = isCustomIceBath,
     customIceBathWidthMm = customIceBathWidthMm,
     customIceBathDepthMm = customIceBathDepthMm,
-    customIceBathHeightMm = customIceBathHeightMm
+    customIceBathHeightMm = customIceBathHeightMm,
+    iceBathWidthMm = iceBathWidthMm,
+    iceBathDepthMm = iceBathDepthMm,
+    iceBathHeightMm = iceBathHeightMm,
+    isWeldedSinkAdded = isWeldedSinkAdded,
+    weldedSinkWidthMm = weldedSinkWidthMm,
+    weldedSinkDepthMm = weldedSinkDepthMm,
+    weldedSinkHeightMm = weldedSinkHeightMm,
+    isDripTrayAdded = isDripTrayAdded,
+    dripTrayWidthMm = dripTrayWidthMm,
+    dripTrayDepthMm = dripTrayDepthMm,
+    rinserCount = rinserCount,
+    photoPaths = photoPathsJson.toPhotoPaths()
 )
 
 fun CartItem.toEntity(): CartEntity = CartEntity(
@@ -62,6 +75,31 @@ fun CartItem.toEntity(): CartEntity = CartEntity(
     isCustomIceBath = isCustomIceBath,
     customIceBathWidthMm = customIceBathWidthMm,
     customIceBathDepthMm = customIceBathDepthMm,
-    customIceBathHeightMm = customIceBathHeightMm
+    customIceBathHeightMm = customIceBathHeightMm,
+    iceBathWidthMm = iceBathWidthMm,
+    iceBathDepthMm = iceBathDepthMm,
+    iceBathHeightMm = iceBathHeightMm,
+    isWeldedSinkAdded = isWeldedSinkAdded,
+    weldedSinkWidthMm = weldedSinkWidthMm,
+    weldedSinkDepthMm = weldedSinkDepthMm,
+    weldedSinkHeightMm = weldedSinkHeightMm,
+    isDripTrayAdded = isDripTrayAdded,
+    dripTrayWidthMm = dripTrayWidthMm,
+    dripTrayDepthMm = dripTrayDepthMm,
+    rinserCount = rinserCount,
+    photoPathsJson = photoPaths.toPhotoPathsJson()
 )
 
+
+
+private fun String.toPhotoPaths(): List<String> = runCatching {
+    val jsonArray = JSONArray(this)
+    List(jsonArray.length()) { index -> jsonArray.optString(index) }
+        .filter { it.isNotBlank() && it != "null" }
+}.getOrDefault(emptyList())
+
+private fun List<String>.toPhotoPathsJson(): String {
+    val jsonArray = JSONArray()
+    this.forEach { path -> jsonArray.put(path) }
+    return jsonArray.toString()
+}

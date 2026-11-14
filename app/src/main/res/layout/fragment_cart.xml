@@ -42,8 +42,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Вкладка «Надбавка» -->
-
     <!-- Надбавка и скидка -->
     <LinearLayout
         android:id="@+id/layoutMarkup"
@@ -52,8 +50,8 @@
         android:orientation="vertical"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
         android:background="@color/white"
         app:layout_constraintBottom_toTopOf="@id/tvCartPrice"
         app:layout_constraintEnd_toEndOf="parent"
@@ -80,6 +78,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:inputType="numberDecimal"
+                android:imeOptions="actionNext"
                 android:hint="0"
                 android:maxLines="1"
                 android:textAlignment="center"
@@ -126,6 +125,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
+                android:imeOptions="actionDone"
                 android:text="%"
                 android:textColor="@color/black"
                 android:textSize="16sp"
@@ -145,7 +145,7 @@
         android:layout_marginBottom="8dp"
         android:text="Стоимость: — ₽"
         android:textColor="#1F2937"
-        android:textSize="24sp"
+        android:textSize="20sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@id/btnClearCart"
         app:layout_constraintEnd_toEndOf="parent"

@@ -8,14 +8,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import com.example.yourbar.R
 import com.example.yourbar.profile.ProfileManager
-import kotlin.random.Random
+import com.example.yourbar.utils.Constants
 
 class LoginActivity : AppCompatActivity() {
-
-    companion object {
-        const val EXTRA_IS_ADMIN = "is_admin"
-        const val EXTRA_PROFILE_NAME = "profile_name"
-    }
 
     private lateinit var ivBackground: ImageView
     private lateinit var tvWelcome: TextView
@@ -60,8 +55,8 @@ class LoginActivity : AppCompatActivity() {
         val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
         val greeting = when (hour) {
             in 6..11 -> "Доброе утро"
-            in 12..17 -> "Доброго дня"
-            in 18..24 -> "Доброго вечера"
+            in 12..17 -> "Добрый день"
+            in 18..24 -> "Добрый вечер"
             else -> "Доброй ночи"
         }
 
@@ -91,11 +86,21 @@ class LoginActivity : AppCompatActivity() {
 
     private fun startMainActivity(isAdmin: Boolean, profileName: String?) {
         val intent = Intent(this, MainActivity::class.java)
-        intent.putExtra(EXTRA_IS_ADMIN, isAdmin)
-        if (profileName != null) intent.putExtra(EXTRA_PROFILE_NAME, profileName)
+
+        intent.putExtra(Constants.EXTRA_IS_ADMIN, isAdmin)
+
+        if (profileName != null) {
+            intent.putExtra(Constants.EXTRA_PROFILE_NAME, profileName)
+        }
+
         startActivity(intent)
+
         @Suppress("DEPRECATION")
-        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+        overridePendingTransition(
+            android.R.anim.fade_in,
+            android.R.anim.fade_out
+        )
+
         finish()
     }
 }

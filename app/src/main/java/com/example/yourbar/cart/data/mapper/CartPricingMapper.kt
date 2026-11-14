@@ -19,6 +19,7 @@ fun Prices.toCartPricing(
         sink400x500 = sink400x500,
         sink500x500 = sink500x500,
         sink500x400 = sink500x400,
+        rinserPerPiece = rinserPerPiece,
         weldingPrices = weldingPrices,
         locksmithPrices = locksmithPrices
     )
