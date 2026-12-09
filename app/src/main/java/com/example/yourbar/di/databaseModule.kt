@@ -1,6 +1,6 @@
 package com.example.yourbar.di
 
-import com.example.yourbar.db.AppDatabase
+import com.example.yourbar.core.data.local.AppDatabase
 import org.koin.dsl.module
 
 val databaseModule = module {

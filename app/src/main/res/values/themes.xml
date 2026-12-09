@@ -1,14 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Base.Theme.YourBar" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Цвет нижней панели будет совпадать с фоном вашего bottom_nav -->
-        <item name="android:navigationBarColor">@color/white</item>
-
-        <!-- Чтобы белая панель не сливалась со светлым текстом кнопок системы в светлой теме -->
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/on_accent</item>
+        <item name="colorPrimaryContainer">@color/accent_container</item>
+        <item name="colorOnPrimaryContainer">@color/text_primary</item>
+        <item name="colorSecondary">@color/text_secondary</item>
+        <item name="colorOnSecondary">@color/surface</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorError">@color/danger</item>
+        <item name="colorOnError">@color/on_danger</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="colorControlActivated">@color/accent</item>
+        <item name="colorControlNormal">@color/text_secondary</item>
+        <item name="colorControlHighlight">@color/ripple_color</item>
+        <item name="android:windowBackground">@color/surface_background</item>
+        <item name="android:colorBackground">@color/surface_background</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:statusBarColor">@color/surface_background</item>
+        <item name="android:navigationBarColor">@color/surface_background</item>
+        <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
-
-        <!-- Опционально: убираем тень под ActionBar, если он появится -->
+        <item name="android:windowActionModeOverlay">true</item>
         <item name="elevationOverlayEnabled">false</item>
     </style>
 
     <style name="Theme.YourBar" parent="Base.Theme.YourBar" />
+
+    <style name="Theme.YourBar.Login" parent="Theme.YourBar">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.Splash" parent="Theme.YourBar">
+        <item name="android:windowFullscreen">true</item>
+    </style>
 </resources>

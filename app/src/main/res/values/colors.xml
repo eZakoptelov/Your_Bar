@@ -17,9 +17,37 @@
     <color name="Crimson">#DC143C</color>
     <color name="shelf_button_default">#CCCCCC</color>
     <color name="shelf_button_added">#2E7D32</color> <!-- Зелёный -->
-
+    <color name="neon_sage">#7C9A7E</color>
+    <color name="neon_violet">#8A2BE2</color>
+    <color name="neon_green">#39FF14</color>      <!-- яркий зелёный неон --><!-- основной фиолетовый -->
+    <color name="steel">#C3C9CE</color>            <!-- нержавейка (текст/иконка) -->
+    <color name="button_core_light">#F5F7FA</color> <!-- светлая подложка кнопки -->
+    <color name="steel_dark">#3A4148</color>
 
     <color name="red_alert">#FF3B30</color>        <!-- красный для «Убрать» -->
     <color name="light_gray_toggle">#F5F5F5</color> <!-- нейтральный для «Вернуть» -->
+
+
+    <!-- Semantic colors used by the adaptive light/dark application theme. -->
+    <color name="surface_background">#F6F8FC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_elevated">#FFFFFF</color>
+    <color name="surface_variant">#EEF2F7</color>
+    <color name="text_primary">#111827</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_hint">#94A3B8</color>
+    <color name="outline">#CBD5E1</color>
+    <color name="divider">#E2E8F0</color>
+    <color name="accent">#5149C9</color>
+    <color name="accent_container">#ECEBFF</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="text_on_dark">#FFFFFF</color>
+    <color name="danger">#D32F2F</color>
+    <color name="on_danger">#FFFFFF</color>
+    <color name="info_accent">#2563EB</color>
+    <color name="input_value">#C62828</color>
+    <color name="steel_button_text">#1F2937</color>
+    <color name="metal_button_text">#20202A</color>
+    <color name="ripple_color">#26000000</color>
 
 </resources>

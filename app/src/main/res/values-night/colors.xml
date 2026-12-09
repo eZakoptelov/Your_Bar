@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="surface_background">#0D1420</color>
+    <color name="surface">#151F2D</color>
+    <color name="surface_elevated">#1C293A</color>
+    <color name="surface_variant">#202D40</color>
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#A7B4C7</color>
+    <color name="text_hint">#8291A7</color>
+    <color name="outline">#40516A</color>
+    <color name="divider">#2C3A4F</color>
+    <color name="accent">#8B83FF</color>
+    <color name="accent_container">#302D62</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="text_on_dark">#FFFFFF</color>
+    <color name="danger">#F16B72</color>
+    <color name="on_danger">#251014</color>
+    <color name="info_accent">#7DB5FF</color>
+    <color name="input_value">#FF929A</color>
+    <color name="steel_button_text">#1F2937</color>
+    <color name="metal_button_text">#20202A</color>
+    <color name="ripple_color">#33FFFFFF</color>
+    <color name="steel_dark">#E5EAF1</color>
+</resources>

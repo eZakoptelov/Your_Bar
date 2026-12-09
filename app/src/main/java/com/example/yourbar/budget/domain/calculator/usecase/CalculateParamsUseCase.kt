@@ -1,13 +1,13 @@
 package com.example.yourbar.budget.domain.calculator.usecase
 
-import com.example.yourbar.budget.data.calculator.CalculatorRepository
 import com.example.yourbar.budget.domain.calculator.models.CalculationInputParams
 import com.example.yourbar.budget.domain.calculator.models.CalculationResult
+import com.example.yourbar.budget.domain.calculator.models.DripTraySpec
 import com.example.yourbar.budget.domain.calculator.models.SolidSinkType
 import com.example.yourbar.budget.domain.calculator.models.SteelType
 
 class CalculateParamsUseCase(
-    private val repository: CalculatorRepository
+    private val calculateBudgetUseCase: CalculateBudgetUseCase
 ) {
     fun execute(
         widthMm: Int,
@@ -21,7 +21,18 @@ class CalculateParamsUseCase(
         faucetHoleCount: Int = 0,
         backBoardCount: Int = 0,
         adjustableLegCount: Int = 0,
-        solidSinkType: SolidSinkType = SolidSinkType.NONE
+        solidSinkType: SolidSinkType = SolidSinkType.NONE,
+        isAdmin: Boolean = false,
+        isCustomIceBath: Boolean = false,
+        customIceBathWidthMm: Int = 0,
+        customIceBathDepthMm: Int = 0,
+        customIceBathHeightMm: Int = 90,
+        isWeldedSinkAdded: Boolean = false,
+        weldedSinkWidthMm: Int = 0,
+        weldedSinkDepthMm: Int = 0,
+        weldedSinkHeightMm: Int = 0,
+        dripTrays: List<DripTraySpec> = emptyList()
+
     ): CalculationResult {
         val params = CalculationInputParams(
             widthMm = widthMm,
@@ -35,8 +46,22 @@ class CalculateParamsUseCase(
             faucetHoleCount = faucetHoleCount,
             backBoardCount = backBoardCount,
             adjustableLegCount = adjustableLegCount,
-            solidSinkType = solidSinkType
+            solidSinkType = solidSinkType,
+            isAdmin = isAdmin,
+            isCustomIceBath = isCustomIceBath,
+            customIceBathWidthMm = customIceBathWidthMm,
+            customIceBathDepthMm = customIceBathDepthMm,
+            customIceBathHeightMm = customIceBathHeightMm,
+            isWeldedSinkAdded = isWeldedSinkAdded,
+            weldedSinkWidthMm = weldedSinkWidthMm,
+            weldedSinkDepthMm = weldedSinkDepthMm,
+            weldedSinkHeightMm = weldedSinkHeightMm,
+            dripTrays = dripTrays
         )
-        return repository.calculate(params)
+
+        return calculateBudgetUseCase.execute(params)
+    }
+    fun execute(params: CalculationInputParams): CalculationResult {
+        return calculateBudgetUseCase.execute(params)
     }
 }

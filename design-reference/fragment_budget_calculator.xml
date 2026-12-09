@@ -1,0 +1,663 @@
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+      android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/surface"
+            app:layout_scrollFlags="scroll|enterAlways">
+
+            <TextView
+                android:id="@+id/tvToolbarTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/budget"
+                android:textColor="@color/text_primary"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+        </com.google.android.material.appbar.MaterialToolbar>
+
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollBudget"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/surface"
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/surface"
+            android:paddingBottom="128dp"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <!-- Кнопка: Параметры барной станции -->
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnStationParameters"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Параметры барной станции"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+
+            <!-- Кнопка: добавить полку для блендера -->
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnAddShelfForBlender"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Добавить полку для блендера"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnStationParameters" />
+
+            <!-- Переключатель: добавить/убрать навесной карман -->
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnAddAdditionalPocket"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Добавить навесной карман"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddShelfForBlender" />
+
+            <!-- Кнопка: добавить цельнотянутую мойку -->
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnAddSolidSink"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Добавить цельнотянутую мойку"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddAdditionalPocket" />
+
+            <!-- Кнопка: ванна для льда -->
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnCustomIceBath"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Ванна для льда: по умолчанию"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddSolidSink" />
+
+            <!-- Кнопка: сварная мойка -->
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnWeldedSink"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Сварная мойка"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnCustomIceBath" />
+
+            <!-- Дополнительные варианты моек и отверстие для мусора. Расчёты будут подключены позже. -->
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnAddSinkWithRecess"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Добавить мойку с обнижением"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnWeldedSink" />
+
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnAddSlopedSinkWithRinser"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Добавить мойку со скосом + ринзер"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddSinkWithRecess" />
+
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnAddSlopedRecessedSinkWithRinser"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Добавить мойку со скосом и обнижением + ринзер"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddSlopedSinkWithRinser" />
+
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnAddWasteHole"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Добавить отверстие для мусора"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddSlopedRecessedSinkWithRinser" />
+
+            <!-- Кнопка: каплесборник с опциональными ринзерами -->
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnAddDripTray"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Добавить каплесборник"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddWasteHole" />
+
+            <!-- Новые элементы: интерфейс добавлен, расчёт будет подключён позже -->
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnAddDrawer"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Добавить ящик"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddDripTray" />
+
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnAddDoor"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Добавить дверь(и)"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddDrawer" />
+
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnAddWasteHopper"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Добавить бункер для мусора"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddDoor" />
+
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnAddSwingDoor"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Добавить маятниковую створку"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddWasteHopper" />
+
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnAddKnockBox"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Добавить встроенный нок-бокс"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddSwingDoor" />
+
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnAddCountertopHole"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Добавить отверстие в столешнице"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddKnockBox" />
+
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnAddGlassDispenser"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Добавить диспенсер для стаканов"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddCountertopHole" />
+
+            <!-- Нестандартные элементы: настройки и расчёт будут добавлены позже. -->
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnAddCustomElements"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Добавить нестандартные элементы"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddGlassDispenser" />
+
+            <!-- Цоколь — последняя кнопка в списке дополнительных элементов -->
+            <com.example.yourbar.budget.presentation.views.ButtonGeneral
+                android:id="@+id/btnAddPlinth"
+                android:layout_width="0dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
+                app:buttonText="Добавить цоколь"
+                app:showArrow="true"
+                app:neonColor="@color/accent"
+                app:buttonTextColor="@color/metal_button_text"
+                app:buttonTextSize="20sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddCustomElements" />
+
+            <!-- ── Отверстия для смесителя ── -->
+            <TextView
+                android:id="@+id/tvFaucetHolesLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:text="Отверстия для смесителя:"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddPlinth" />
+
+            <Spinner
+                android:id="@+id/spFaucetHoles"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="16dp"
+                android:popupBackground="?attr/colorSurface"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btnAddPlinth" />
+
+            <!-- Задний борт (label) -->
+            <TextView
+                android:id="@+id/tvBackBoardLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:text="Задний борт:"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvFaucetHolesLabel" />
+
+            <!-- Задний борт (spinner) -->
+            <Spinner
+                android:id="@+id/spBackBoard"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="16dp"
+                android:popupBackground="?attr/colorSurface"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/spFaucetHoles" />
+
+            <!-- Результат: общий вес -->
+            <TextView
+                android:id="@+id/tvResult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="10dp"
+                android:text="Общий вес: — кг"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvBackBoardLabel" />
+
+            <!-- Вес AISI 304 -->
+            <TextView
+                android:id="@+id/tvWeightAisi304"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="4dp"
+                android:text="Aisi 304: — кг"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvResult" />
+
+            <!-- Вес AISI 430 -->
+            <TextView
+                android:id="@+id/tvWeightAisi430"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="4dp"
+                android:text="Aisi 430: — кг"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvWeightAisi304" />
+
+            <!-- Вес столешницы -->
+            <TextView
+                android:id="@+id/tvCountertopWeight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="26dp"
+                android:text="Столешница: — кг"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvWeightAisi430" />
+
+            <!-- Вес кармана для бутылок -->
+            <TextView
+                android:id="@+id/tvPocketWeightAddition"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="Карман для бутылок: — кг"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvCountertopWeight" />
+
+            <!-- Вес корпуса мойки -->
+            <TextView
+                android:id="@+id/tvSinkWeight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="Корпус мойки: — кг"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvPocketWeightAddition" />
+
+            <!-- Цельнотянутая мойка (результат) -->
+            <TextView
+                android:id="@+id/tvSolidSinkResult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="Цельнотянутая мойка: —"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvSinkWeight" />
+
+            <TextView
+                android:id="@+id/tvWeldedSinkResult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="Сварная мойка: —"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvSolidSinkResult" />
+
+            <!-- Вес перфорированной вставки -->
+            <TextView
+                android:id="@+id/tvInsertWeight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="Перфорированная вставка: — кг"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvWeldedSinkResult" />
+
+            <!-- Вес съёмных перегородок -->
+            <TextView
+                android:id="@+id/tvPartitionsWeight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="Съёмные перегородки: — кг"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvInsertWeight" />
+
+            <!-- Отверстия для смесителя (результат) -->
+            <TextView
+                android:id="@+id/tvFaucetHolesResult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="Отверстия для смесителя: — шт"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvPartitionsWeight" />
+
+            <!-- Задний борт (результат) -->
+            <TextView
+                android:id="@+id/tvBackBoardResult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="Задний борт: — шт"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvFaucetHolesResult" />
+
+            <!-- Результат: регулируемая опора -->
+            <TextView
+                android:id="@+id/tvAdjustableLegResult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="Регулируемая опора: — шт"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvBackBoardResult" />
+
+            <!-- Вес полки для блендера -->
+            <TextView
+                android:id="@+id/tvBlenderShelfWeight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="Полка для блендера: — кг"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvAdjustableLegResult" />
+
+            <!-- Результат трубы 25x25 -->
+            <TextView
+                android:id="@+id/tvPipeResult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
+                android:text="Труба 25×25: — мп"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvBlenderShelfWeight" />
+
+            <!-- Кнопка: добавить в корзину -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddToCart"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="24dp"
+                android:background="@drawable/btn_steel_shiny"
+                android:letterSpacing="0.08"
+                android:text="Добавить в корзину"
+                android:textColor="@color/steel_button_text"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:backgroundTint="@null"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvPipeResult" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

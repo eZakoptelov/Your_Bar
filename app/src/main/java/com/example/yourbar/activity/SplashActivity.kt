@@ -1,53 +1,35 @@
 package com.example.yourbar.activity
 
-import android.animation.Animator
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
-import android.view.View
-import android.view.ViewAnimationUtils
 import androidx.appcompat.app.AppCompatActivity
-import com.example.yourbar.R
-import kotlin.math.hypot
+import androidx.activity.compose.setContent
+import androidx.core.view.WindowCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.yourbar.activity.compose.SplashScreen
+import com.example.yourbar.core.compose.OriginalTheme
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class SplashActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_splash)
 
-        val rootView = findViewById<View>(android.R.id.content)
+        window.navigationBarColor = Color.TRANSPARENT
+        window.statusBarColor = Color.TRANSPARENT
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.isNavigationBarContrastEnforced = false
 
-        window.decorView.postDelayed({
-            val cx = rootView.width / 2
-            val cy = rootView.height / 2
+        setContent { OriginalTheme { SplashScreen() } }
 
-            // Радиус — от полного (весь экран) до нуля (центр)
-            val initialRadius = hypot(cx.toDouble(), cy.toDouble()).toFloat()
-            val finalRadius = 0f
-
-            // Запускаем MainActivity — он окажется за заставкой
+        lifecycleScope.launch {
+            delay(1500L)
             startActivity(Intent(this@SplashActivity, LoginActivity::class.java))
-            // Без анимации перехода — MainActivity просто появится за заставкой
             @Suppress("DEPRECATION")
-            overridePendingTransition(0, 0)
-
-            // Круговое сжатие: заставка "съедается" от краёв к центру
-            val reveal = ViewAnimationUtils.createCircularReveal(
-                rootView, cx, cy, initialRadius, finalRadius
-            )
-
-            reveal.duration = 800
-            reveal.addListener(object : Animator.AnimatorListener {
-                override fun onAnimationEnd(animation: Animator) {
-                    rootView.visibility = View.INVISIBLE
-                    finish()
-                }
-                override fun onAnimationStart(animation: Animator) {}
-                override fun onAnimationCancel(animation: Animator) {}
-                override fun onAnimationRepeat(animation: Animator) {}
-            })
-
-            reveal.start()
-        }, 1500)
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+            finish()
+        }
     }
 }

@@ -1,5 +1,6 @@
 package com.example.yourbar.price.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -17,5 +18,7 @@ data class PriceEntity(
     val sink400x400PerPiece: Double,
     val sink400x500PerPiece: Double,
     val sink500x500PerPiece: Double,
-    val sink500x400PerPiece: Double
+    val sink500x400PerPiece: Double,
+    @ColumnInfo(defaultValue = "0.0")
+    val rinserPerPiece: Double = 0.0
 )

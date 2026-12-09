@@ -1,43 +1,25 @@
 package com.example.yourbar.budget.presentation.calculator.dialog
 
-import android.content.Context
-import android.view.LayoutInflater
-import android.widget.RadioGroup
-import com.example.yourbar.R
-import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.android.material.button.MaterialButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
-class BlenderShelfBottomSheet(
-    private val currentWidthMm: Int,
-    private val onApply: (widthMm: Int) -> Unit
-) {
-    fun show(context: Context) {
-        val dialog = BottomSheetDialog(context)
-        val sheetView = LayoutInflater.from(context)
-            .inflate(R.layout.dialog_blender_shelf_bottom_sheet, null)
-
-        val rgShelfWidth = sheetView.findViewById<RadioGroup>(R.id.rgShelfWidth)
-        val btnApply = sheetView.findViewById<MaterialButton>(R.id.btnApplyShelf)
-
-        rgShelfWidth.check(when (currentWidthMm) {
-            500 -> R.id.rbShelf500
-            400 -> R.id.rbShelf400
-            300 -> R.id.rbShelf300
-            else -> R.id.rbShelfNone
-        })
-
-        btnApply.setOnClickListener {
-            val widthMm = when (rgShelfWidth.checkedRadioButtonId) {
-                R.id.rbShelf500 -> 500
-                R.id.rbShelf400 -> 400
-                R.id.rbShelf300 -> 300
-                else -> 0
+internal class BlenderShelfBottomSheet(private val currentWidthMm: Int, private val onApply: (Int) -> Unit) {
+    fun show(host: BudgetModalHost) {
+        var width by mutableStateOf(currentWidthMm.takeIf { it in listOf(300,400,500) } ?: 0)
+        host.sheet {
+            SheetContent(footer = {
+                BudgetDialogActions(onApply = { onApply(width); host.dismiss() }, filledApply = true)
+            }) {
+                DialogLabel("Полка для блендера", 22, true)
+                DialogGap(8)
+                DialogLabel("Высота всех полок — 300 мм (развёртка 310), глубина — 220 мм (развёртка 230)", 14, secondary = true)
+                DialogGap(20)
+                DialogLabel("Ширина полки:", 16, true)
+                DialogGap(8)
+                DialogChoices(listOf(0 to "Без полки", 500 to "500 мм", 400 to "400 мм", 300 to "300 мм"), width, { width = it }, bottomPadding = 8)
+                DialogGap(16)
             }
-            onApply(widthMm)
-            dialog.dismiss()
         }
-
-        dialog.setContentView(sheetView)
-        dialog.show()
     }
 }

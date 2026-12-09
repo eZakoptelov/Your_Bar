@@ -4,20 +4,13 @@
     <style name="Button.SteelShiny" parent="Widget.Material3.Button.ElevatedButton">
         <item name="android:background">@drawable/btn_steel_shiny</item>
         <item name="android:backgroundTint">@null</item>
-        <item name="rippleColor">#40000000</item>
-        <item name="android:textColor">#1F2937</item>
+        <item name="rippleColor">@color/ripple_color</item>
+        <item name="android:textColor">@color/steel_button_text</item>
         <item name="android:textSize">22sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:letterSpacing">0.08</item>
         <item name="android:minHeight">50dp</item>
     </style>
-
-    <style name="Theme.Splash" parent="Theme.MaterialComponents.NoActionBar">
-        <item name="android:statusBarColor">@color/white</item>
-        <item name="android:windowFullscreen">true</item>
-    </style>
-
-
 
 
 

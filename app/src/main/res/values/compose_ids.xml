@@ -1,0 +1,18 @@
+<resources>
+    <item type="id" name="compose_screen_root" />
+    <item type="id" name="dest_assembly" />
+    <item type="id" name="dest_cart" />
+    <item type="id" name="dest_price" />
+    <item type="id" name="dest_work_price" />
+    <item type="id" name="dest_profile" />
+    <item type="id" name="dest_budget" />
+    <item type="id" name="dest_premium" />
+    <item type="id" name="dest_perfectum" />
+    <item type="id" name="dest_exclusive" />
+    <item type="id" name="calc_budget_fragment" />
+    <item type="id" name="calc_premium_fragment" />
+    <item type="id" name="calc_perfectum_fragment" />
+    <item type="id" name="calc_exclusive_fragment" />
+    <item type="id" name="stationDetailsFragment" />
+    <item type="id" name="userStationDetailsFragment" />
+</resources>
