@@ -1,0 +1,12 @@
+# SHA-256 контрольных файлов расчётного ядра после исправления
+# Формулы ванны для льда и сварной мойки вынесены в общий SinkWeightCalculator.
+# Исходные входные размеры остаются без изменений; технологические припуски сохранены.
+
+a14f376e5c4416ec6581959ec489d00e7f532950f92650cbd66fce199ec06684  src/main/java/com/example/yourbar/budget/domain/calculator/usecase/CalculateBudgetUseCase.kt
+ece11ee2da61887a486ebabaf32938cd79b41f1a7b090d23ef4e982ce0fb7190  src/main/java/com/example/yourbar/budget/domain/calculator/usecase/CalculateParamsUseCase.kt
+a95e64ab655d34065505589aef82726cf5af618b92576dffeca57648fa34e996  src/main/java/com/example/yourbar/budget/domain/calculator/usecase/CalculatePipeMetersUseCase.kt
+edfd00e5acfc15135b9f4c3908080bf79dc05c171f7813def570397a6b45c79f  src/main/java/com/example/yourbar/budget/domain/calculator/usecase/CountertopPlacementValidator.kt
+41504f915dc1b37eb050bc219263f476a5479d69b3ba5c028e4cf8294be442b8  src/main/java/com/example/yourbar/budget/domain/calculator/models/StationPartsBuilder.kt
+1eff914b45fd86b90b325fd7ca75328eb8a9af00e3da91f1da1189dee6186d49  src/main/java/com/example/yourbar/cart/domain/calculator/CartPriceCalculator.kt
+f6f2ea76735c383d0e2f3fe6f8fdf0305f0d293c142eb5a32e725100671f379a  src/main/java/com/example/yourbar/cart/domain/usecase/AddToCartUseCase.kt
+fae9d9140d92738ef8f6b0f18a1ad46992322851a7dfa808bc595a8746c03a3c  src/main/java/com/example/yourbar/budget/domain/calculator/SinkWeightCalculator.kt

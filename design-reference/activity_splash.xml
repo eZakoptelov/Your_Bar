@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/surface"
+    android:gravity="center">
+
+
+
+
+    <!-- Software by — аккуратно, без акцента -->
+    <ImageView
+        android:layout_width="395dp"
+        android:layout_height="416dp"
+        android:contentDescription="Заставка"
+        android:paddingTop="150dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/finist" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="250dp"
+        android:layout_marginBottom="10dp"
+        android:text="Software by  github.com/eZakoptelov"
+        android:textColor="@color/text_secondary"
+        android:textSize="16sp" />
+
+</LinearLayout>

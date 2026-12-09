@@ -1,0 +1,48 @@
+<resources>
+    <string name="app_name">Your Bar</string>
+    <string name="action_settings">Settings</string>
+    <!-- Strings used for fragments for navigation -->
+    <string name="first_fragment_label">First Fragment</string>
+    <string name="second_fragment_label">Second Fragment</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+
+    <string name="lorem_ipsum">
+    </string>
+    <string name="Cart">Корзина</string>
+    <string name="assembling">Сборка</string>
+    <string name="premium">Premium</string>
+    <string name="perfectum">Perfectum</string>
+    <string name="exclusive">Exclusive</string>
+    <string name="budget">Бюджет</string>
+    <string name="calculate">Рассчитать</string>
+    <string name="price_label">Цена</string>
+    <string name="save">Сохранить</string>
+
+    <string name="result_weight"> Общий вес: %1$s кг</string>
+    <string name="result_area">Площадь: %1$s м²</string>
+    <string name="result_dimensions">Размер: %1$d × %2$d мм</string>
+    <string name="error_message">Ошибка: %1$s</string>
+
+    <!-- Новые строки для кармана -->
+    <string name="pocket_details">Карман для бутылок (3 плоскости + 2 боковые стенки)</string>
+    <string name="pocket_weight_addition">+ %1$s кг (карман)</string>
+    <string name="pocket_area_addition">+ %1$s м² (карман)</string>
+    <string name="pocket_weight_line">Карман для бутылок — %1$s кг</string>
+    <string name="countertop_weight_line">Столешница — %1$s кг</string>
+
+
+    <string name="sink_weight_line">Мойка: %1$s кг</string>
+    <string name="insert_weight_line">Дренажная вставка: %1$s кг</string>
+    <string name="partitions_weight_line">Съёмные перегородки: %1$s кг</string>
+
+    <string name="aisi304_weight_line">AISI 304: %s кг</string>
+    <string name="aisi430_weight_line">AISI 430: %s кг</string>
+    <string name="delete">Удалить</string>
+    <string name="Enter_price">Введите цену</string>
+    <string name="work_price">Прайс работ</string>
+    <string name="profile">Профиль</string>
+
+
+
+</resources>

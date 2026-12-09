@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="24dp"
+    android:paddingEnd="24dp"
+    android:paddingBottom="24dp"
+    android:background="@drawable/bg_bottom_sheet">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Параметры барной станции:"
+        android:textColor="@color/text_primary"
+        android:textSize="22sp"
+         />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Столешницы"
+        android:textColor="@color/text_primary"
+        android:textSize="14sp"
+        android:textStyle="italic"
+        android:layout_marginBottom="20dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Марка стали"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp" />
+
+    <RadioGroup
+        android:id="@+id/rgSteelType"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+
+        <RadioButton
+            android:id="@+id/rbAisi430"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="AISI 430"
+            android:checked="true" />
+
+        <RadioButton
+            android:id="@+id/rbAisi304"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="AISI 304" />
+    </RadioGroup>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Толщина стали"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp" />
+
+    <RadioGroup
+        android:id="@+id/rgThickness"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+
+        <RadioButton
+            android:id="@+id/rb1mm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1 мм"
+            android:checked="true" />
+
+        <RadioButton
+            android:id="@+id/rb1_5mm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1,5 мм" />
+
+        <RadioButton
+            android:id="@+id/rb2mm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2 мм" />
+    </RadioGroup>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ширина барной станции в мм">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etWidth"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Глубина барной станции в мм">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etDepth"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Высота барной станции в мм">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etHeight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnApplyCountertop"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="20dp"
+        android:text="Применить"
+        android:textSize="16sp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCancelCountertop"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Отмена"
+        android:textSize="16sp" />
+
+</LinearLayout>
